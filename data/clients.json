@@ -229,7 +229,7 @@
         "date": "2026-08-06",
         "sum": 13500,
         "paid": true,
-        "paidSum": 45500
+        "paidSum": 44550
       },
       {
         "date": "2026-09-06",
@@ -253,7 +253,7 @@
         "date": "2026-12-06",
         "sum": 13500,
         "paid": true,
-        "paidSum": 7050
+        "paidSum": 13500
       }
     ],
     "bonus": 108
