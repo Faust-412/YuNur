@@ -296,15 +296,17 @@
         "date": "2027-03-17",
         "sum": 3700,
         "paid": true,
-        "paidSum": 290
+        "paidSum": 6661,
+        "bonusGiven": true
       },
       {
         "date": "2027-04-17",
         "sum": 3700,
-        "paid": false
+        "paid": true,
+        "paidSum": 2961
       }
     ],
-    "bonus": 91.48,
+    "bonus": 144.77,
     "mode": "mini",
     "refCode": "RF-6C9C",
     "refBy": ""
