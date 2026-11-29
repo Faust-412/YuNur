@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YuNur Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scrollbar-color: #c9a227 #e6efe6; scrollbar-width: thin; }
@@ -28,7 +28,6 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 .btn-secondary:hover { filter: brightness(1.07); transform: translateY(-1px); }
 .btn-outline { background: transparent; border: 2px solid #1b5e20; color: #1b5e20; }
 .btn-outline:hover { background: #1b5e20; color: white; }
-.btn-danger { background: #d32f2f; color: #fff; }
 .error-msg { color: #d32f2f; text-align: center; margin-top: 15px; font-weight: 500; display: none; }
 .admin-panel { display: none; }
 .tabs { display: flex; gap: 8px; margin-bottom: 26px; padding: 10px 4px; border-bottom: 2px solid #dce8dc; flex-wrap: wrap; position: sticky; top: 0; z-index: 60; background: rgba(244,247,244,0.94); backdrop-filter: blur(8px); }
@@ -63,7 +62,6 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 .tier-mini { background: #e8f5e9; color: #2e7d32; border: 1px solid #2e7d32; }
 .error-hint { color: #d32f2f; font-size: 13px; margin-top: 5px; display: none; }
 .error-hint.visible { display: block; }
-/* Обзор */
 .ov-hero { background: linear-gradient(120deg, #1b5e20 0%, #2e7d32 60%, #3d8b40 100%); border-radius: 18px; padding: 26px 28px; color: #fff; position: relative; overflow: hidden; margin-bottom: 22px; }
 .ov-hero::after { content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(244,224,142,0.35), transparent 70%); }
 .ov-hero h2 { font-size: 24px; margin-bottom: 6px; }
@@ -73,17 +71,10 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 .ov-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
 .stat-card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 16px rgba(20,50,20,0.07); border-top: 4px solid #2e7d32; animation: fadeUp .4s ease both; transition: transform .2s; }
 .stat-card:hover { transform: translateY(-3px); }
-.stat-card:nth-child(2) { animation-delay: .05s; } .stat-card:nth-child(3) { animation-delay: .1s; } .stat-card:nth-child(4) { animation-delay: .15s; } .stat-card:nth-child(5) { animation-delay: .2s; } .stat-card:nth-child(6) { animation-delay: .25s; }
-.stat-card.danger { border-top-color: #d32f2f; }
-.stat-card.warn { border-top-color: #ef6c00; }
-.stat-card.gold { border-top-color: #c9a227; }
-.stat-card.info { border-top-color: #1565c0; }
+.stat-card.danger { border-top-color: #d32f2f; } .stat-card.warn { border-top-color: #ef6c00; } .stat-card.gold { border-top-color: #c9a227; } .stat-card.info { border-top-color: #1565c0; }
 .stat-label { font-size: 12px; color: #7a8a7a; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
-.stat-value { font-size: 26px; font-weight: 700; color: #1b5e20; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
-.stat-card.danger .stat-value { color: #c62828; }
-.stat-card.warn .stat-value { color: #ef6c00; }
-.stat-card.gold .stat-value { color: #a8842a; }
-.stat-card.info .stat-value { color: #1565c0; }
+.stat-value { font-size: 26px; font-weight: 800; color: #1b5e20; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+.stat-card.danger .stat-value { color: #c62828; } .stat-card.warn .stat-value { color: #ef6c00; } .stat-card.gold .stat-value { color: #a8842a; } .stat-card.info .stat-value { color: #1565c0; }
 .stat-sub { font-size: 12px; color: #8a998a; }
 .stat-bar { height: 6px; background: #e6efe6; border-radius: 4px; margin-top: 8px; overflow: hidden; }
 .stat-bar div { height: 100%; background: linear-gradient(90deg, #2e7d32, #c9a227); border-radius: 4px; }
@@ -93,17 +84,13 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 .ov-panel h3 { color: #1b5e20; font-size: 16px; margin-bottom: 14px; }
 .att-row { display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-bottom: 1px solid #eef4ee; flex-wrap: wrap; }
 .att-row:last-child { border-bottom: none; }
-.att-name { font-weight: 600; flex: 1; min-width: 120px; }
+.att-name { font-weight: 700; flex: 1; min-width: 120px; }
 .att-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 12px; white-space: nowrap; }
-.att-badge.late { background: #ffe3e3; color: #c62828; }
-.att-badge.today { background: #fff0da; color: #ef6c00; }
-.att-badge.week { background: #fdf6dd; color: #a8842a; }
+.att-badge.late { background: #ffe3e3; color: #c62828; } .att-badge.today { background: #fff0da; color: #ef6c00; } .att-badge.week { background: #fdf6dd; color: #a8842a; }
 .att-sum { font-weight: 700; color: #1b5e20; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .att-btn { padding: 6px 10px; font-size: 12px; border-radius: 8px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 600; }
-.att-btn.profile { background: #e3efe3; color: #1b5e20; }
-.att-btn.profile:hover { background: #1b5e20; color: #fff; }
-.att-btn.wa { background: #e9f7ef; color: #1d8a4a; }
-.att-btn.wa:hover { background: #1d8a4a; color: #fff; }
+.att-btn.profile { background: #e3efe3; color: #1b5e20; } .att-btn.profile:hover { background: #1b5e20; color: #fff; }
+.att-btn.wa { background: #e9f7ef; color: #1d8a4a; } .att-btn.wa:hover { background: #1d8a4a; color: #fff; }
 .feed-item { display: flex; gap: 10px; padding: 9px 6px; border-bottom: 1px solid #eef4ee; align-items: baseline; }
 .feed-item:last-child { border-bottom: none; }
 .feed-ico { font-size: 16px; }
@@ -115,7 +102,6 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 .ov-quick { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
 .ov-quick button { width: auto; padding: 11px 18px; }
 .ov-empty { color: #98a898; text-align: center; padding: 16px; font-size: 14px; }
-/* Сборы toolbar */
 .col-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
 .col-toolbar input { flex: 1; min-width: 200px; padding: 11px 14px; border: 2px solid #dce8dc; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; }
 .col-toolbar input:focus { outline: none; border-color: #c9a227; }
@@ -124,19 +110,32 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 .chip { padding: 8px 14px; border-radius: 20px; border: 2px solid #dce8dc; background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; color: #5c6f5c; font-family: 'DM Sans', sans-serif; transition: all .2s; }
 .chip:hover { border-color: #c9a227; }
 .chip.active { background: #1b5e20; border-color: #1b5e20; color: #fff; }
-/* Профиль */
 .profile-card { background: white; border-radius: 16px; box-shadow: 0 8px 30px rgba(20,50,20,0.12); overflow: hidden; margin-top: 16px; }
 .profile-banner { background: linear-gradient(120deg, #1b5e20, #3d8b40); height: 90px; position: relative; }
 .profile-banner::after { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l3.5 10.5h11L36 18l3.5 10.5L30 24l-9.5 4.5L24 18l-8.5-7.5h11L30 0z' fill='%23f4e08e' fill-opacity='0.08'/%3E%3C/svg%3E"); }
-.profile-head { display: flex; align-items: flex-end; gap: 16px; padding: 0 25px; margin-top: -40px; position: relative; }
-.pf-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #d9b53a, #c9a227); color: white; font-size: 34px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 4px solid white; }
-.pf-name { font-size: 24px; font-weight: 700; color: #1b5e20; }
-.pf-sub { color: #666; font-size: 14px; }
+.profile-head { display: flex; align-items: center; gap: 18px; padding: 0 25px; margin-top: -40px; position: relative; flex-wrap: wrap; }
+.pf-avatar { width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, #d9b53a, #c9a227); color: white; font-size: 36px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 4px solid white; flex-shrink: 0; }
+.pf-id { flex: 1; min-width: 160px; }
+.pf-name { font-size: 31px; font-weight: 800; color: #1b5e20; line-height: 1.15; letter-spacing: -.01em; }
+.pf-sub { color: #666; font-size: 14px; margin-top: 4px; }
+.pf-rating-box { margin-left: auto; text-align: center; flex-shrink: 0; }
+.pf-rating { position: relative; width: 84px; height: 84px; }
+.pf-rating svg { width: 84px; height: 84px; display: block; }
+.rate-track { fill: none; stroke: #e6efe6; stroke-width: 7; }
+.rate-fill { fill: none; stroke-width: 7; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 32px 32px; transition: stroke-dashoffset .9s ease, stroke .4s; }
+.rate-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rate-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin-top: 5px; }
+.rate-great { color: #2e7d32; } .rate-good { color: #ef6c00; } .rate-bad { color: #c62828; }
+.rate-pill { display: inline-block; min-width: 40px; text-align: center; padding: 4px 10px; border-radius: 14px; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rate-pill.great { background: #e3f4e6; color: #2e7d32; } .rate-pill.good { background: #fff0da; color: #ef6c00; } .rate-pill.bad { background: #ffe3e3; color: #c62828; }
+.rate-note { font-size: 12px; color: #8a998a; margin-top: 10px; }
 .pf-body { padding: 20px 25px 25px; }
-.pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 18px 0; }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 18px 0 6px; }
 .pf-item { background: #f5f8f5; border-radius: 10px; padding: 12px 15px; }
 .pf-item .k { font-size: 11px; color: #8a998a; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
-.pf-item .v { font-size: 16px; font-weight: 600; color: #1b5e20; margin-top: 4px; }
+.pf-item .v { font-size: 17px; font-weight: 700; color: #1b5e20; margin-top: 4px; }
+.pf-item.danger .v { color: #c62828; }
+.pf-item.gold .v { color: #a8842a; }
 .pf-actions { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
 .pf-actions button { width: auto; }
 #pfEditBox { background: #fffde7; border: 1px solid #fbc02d; border-radius: 12px; padding: 18px; margin-bottom: 15px; }
@@ -146,10 +145,7 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px); background: #14381a; color: #f4e08e; border: 1px solid #c9a227; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 14px; opacity: 0; pointer-events: none; transition: all .3s; z-index: 200; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 90vw; text-align: center; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast.err { background: #4a1414; color: #ffc9c9; border-color: #d32f2f; }
-.article-body h4 { color: #1b5e20; margin: 18px 0 8px; }
-.article-body p { margin-bottom: 12px; line-height: 1.65; }
-.article-body ul { margin: 0 0 12px 20px; line-height: 1.8; }
-@media (max-width: 640px) { .pf-name { font-size: 20px; } .stat-value { font-size: 22px; } .tabs { gap: 4px; } .tab { padding: 9px 12px; font-size: 13px; } }
+@media (max-width: 640px) { .pf-name { font-size: 25px; } .pf-avatar { width: 68px; height: 68px; font-size: 28px; } .pf-rating, .pf-rating svg { width: 70px; height: 70px; } .rate-num { font-size: 21px; } .stat-value { font-size: 22px; } .tabs { gap: 4px; } .tab { padding: 9px 12px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -172,11 +168,9 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 <button class="tab" onclick="switchTab('payments')">Платежи</button>
 <button class="tab" onclick="switchTab('collections')">Сборы</button>
 <button class="tab" onclick="switchTab('investors')" id="investorsTabBtn">Инвесторы</button>
-<button class="tab" onclick="switchTab('articles')">Статьи</button>
 <button class="tab" onclick="switchTab('settings')">⚙️ Настройки</button>
 </div>
 
-<!-- Обзор -->
 <div id="overviewTab" class="tab-content active">
 <div class="ov-hero">
 <h2>🏠 Обзор</h2>
@@ -196,7 +190,6 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 </div>
 </div>
 
-<!-- Новый клиент -->
 <div id="newClientTab" class="tab-content">
 <div class="form-group"><label>Режим расчёта</label>
 <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -236,7 +229,6 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 </div>
 </div>
 
-<!-- Платежи -->
 <div id="paymentsTab" class="tab-content">
 <div class="form-row">
 <div class="form-group"><label>Телефон</label><input type="tel" id="payPhone" placeholder="+7 (___) ___-__-__"></div>
@@ -249,7 +241,6 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 </div>
 </div>
 
-<!-- Сборы -->
 <div id="collectionsTab" class="tab-content">
 <div id="collectionsList">
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
@@ -264,15 +255,17 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 <button class="chip" id="chip-overdue" onclick="setColFilter('overdue')">Просрочка</button>
 <button class="chip" id="chip-today" onclick="setColFilter('today')">Сегодня</button>
 <button class="chip" id="chip-week" onclick="setColFilter('week')">Неделя</button>
+<button class="chip" id="chip-bad" onclick="setColFilter('bad')">Рейтинг &lt; 70</button>
 <button class="chip" id="chip-done" onclick="setColFilter('done')">Завершённые</button>
 </div>
 <select id="colSort" onchange="renderCollectionsList()">
 <option value="urgency">По срочности</option>
+<option value="rating">По рейтингу ↑</option>
 <option value="name">По имени</option>
 <option value="debt">По остатку ↓</option>
 </select>
 </div>
-<table class="schedule-table"><thead><tr><th>Клиент</th><th>Хвост</th><th>Статус</th><th>Бейджи</th><th>Остаток</th><th>Ближайший платёж</th></tr></thead><tbody id="collectionsBody"></tbody></table>
+<table class="schedule-table"><thead><tr><th>Клиент</th><th>Хвост</th><th>Рейтинг</th><th>Статус</th><th>Бейджи</th><th>Остаток</th><th>Ближайший платёж</th></tr></thead><tbody id="collectionsBody"></tbody></table>
 </div>
 <div id="clientProfile" class="hidden">
 <button class="btn btn-outline" onclick="closeClientProfile()" style="width:auto; margin-bottom:14px;">← Назад к сборам</button>
@@ -280,7 +273,14 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 <div class="profile-banner"></div>
 <div class="profile-head">
 <div class="pf-avatar" id="pfAvatar">?</div>
-<div><div class="pf-name" id="pfName">—</div><div class="pf-sub" id="pfSub">—</div></div>
+<div class="pf-id"><div class="pf-name" id="pfName">—</div><div class="pf-sub" id="pfSub">—</div></div>
+<div class="pf-rating-box" title="Рейтинг: 100 − 15 за просроченный месяц − 7 за оплату с опозданием − 4 за частичную оплату. Ниже 70 — плохой клиент.">
+<div class="pf-rating">
+<svg viewBox="0 0 64 64"><circle class="rate-track" cx="32" cy="32" r="26"/><circle class="rate-fill" id="pfRateFill" cx="32" cy="32" r="26"/></svg>
+<div class="rate-num" id="pfRateNum">100</div>
+</div>
+<div class="rate-label" id="pfRateLabel">—</div>
+</div>
 </div>
 <div class="pf-body">
 <div class="pf-actions">
@@ -305,17 +305,19 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 <div class="pf-item"><div class="k">Режим</div><div class="v" id="pfMode">—</div></div>
 <div class="pf-item"><div class="k">Общая сумма</div><div class="v" id="pfTotal">—</div></div>
 <div class="pf-item"><div class="k">Оплачено</div><div class="v" id="pfPaid">—</div></div>
+<div class="pf-item gold"><div class="k">Остаток</div><div class="v" id="pfDebt">—</div></div>
+<div class="pf-item danger"><div class="k">Просрочек</div><div class="v" id="pfOverdue">—</div></div>
 <div class="pf-item"><div class="k">Бонус</div><div class="v" id="pfBonus">—</div></div>
 <div class="pf-item"><div class="k">Рефералка</div><div class="v" id="pfRef">—</div></div>
 </div>
-<h3 style="color:#1b5e20;">💳 Оплаты</h3>
+<p class="rate-note">Рейтинг надёжности: 100 − 15 за каждый просроченный месяц − 7 за оплату с опозданием − 4 за частичную оплату. Ниже 70 — плохой клиент.</p>
+<h3 style="color:#1b5e20; margin-top:16px;">💳 Оплаты</h3>
 <table class="schedule-table"><thead><tr><th>Дата</th><th>Сумма</th><th>Статус</th><th>Действие</th></tr></thead><tbody id="pfPayBody"></tbody></table>
 </div>
 </div>
 </div>
 </div>
 
-<!-- Инвесторы -->
 <div id="investorsTab" class="tab-content">
 <h2>💰 Инвесторы</h2>
 <div style="margin:14px 0 20px;"><button class="btn btn-outline" onclick="exportInvestorsCSV()" style="width:auto;">Экспорт CSV</button></div>
@@ -370,51 +372,6 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 </div>
 </div>
 
-<!-- Статьи -->
-<div id="articlesTab" class="tab-content">
-<h2>📚 Статьи</h2>
-<div class="result-box article-body">
-<h3>Бизнес с друзьями: как не потерять ни денег, ни дружбы</h3>
-<p style="color:#666; font-style:italic;">«Не занимай друзьям и не начинай с ними бизнес» — эту мудрость повторяют так часто, что многие даже не пробуют. А зря: партнёрство с близкими людьми может быть самым крепким видом бизнеса — если сразу выстроить то, что защитит и деньги, и отношения.</p>
-<h4>Почему все боятся и когда страх оправдан</h4>
-<p>Опасность не в том, что друг окажется мошенником. Настоящая опасность — размытость. Друзья по умолчанию избегают «неудобных» разговоров о деньгах: о долях, сроках, выходе, прибыли. В результате каждый носит в голове свою версию договорённостей, и первое же расхождение версий воспринимается как предательство. Бизнес с друзьями рушится не от жадности, а от недосказанности, которой дали созреть.</p>
-<h4>Правило 1. Договорённости — до первых денег</h4>
-<p>Всё, что может стать конфликтом через год, проговаривается в первый день: кто сколько вкладывает, как делится прибыль, каков срок вложения, как и когда деньги возвращаются, что происходит при форс-мажоре и при выходе одного из партнёров. Важный признак зрелости договорённостей: их можно пересказать вслух одинаково с двух сторон. Если один говорит «через год вернём», а второй слышал «когда получится» — бизнес уже начал умирать, просто ещё не заметил.</p>
-<h4>Правило 2. Прозрачность сильнее доверия</h4>
-<p>Доверие — фундамент, но фундаменту нужна проверка на просадку. Любое партнёрство живёт дольше, если у обеих сторон есть доступ к картине денег: какие суммы вошли, на что ушли, что начислено, что в обороте. Формат не важен — таблица, общая папка, личный кабинет инвестора, — важен принцип: никому не приходится верить на слово, потому что всё видно. Парадокс в том, что чем меньше нужна вера в мелочах, тем крепче доверие в главном.</p>
-<h4>Правило 3. Правила выше настроения</h4>
-<p>Самое разрушительное в дружеских деньгах — исключение. «Выручи до пятницы», «давай сейчас заберу, потом верну», «в этот раз без учёта». Одно исключение отменяет правило, а отменённое правило отменяет безопасность. Деньги партнёрства ходят только по заранее описанным маршрутам и датам. Это не холодность: это защита обоих от обиды, которая всегда рождается из исключения, сделанного другому.</p>
-<h4>Правило 4. Роли, а не родство</h4>
-<p>В рабочие часы у друзей есть роли: кто считает, кто решает, кто отвечает за товар, кто говорит с клиентами. Спор по рабочему вопросу ведут роли, а не личности, — и это позволяет вечером остаться братьями, а не оппонентами. Там, где роль не назначена, решение принимает тот, кто громче, и это всегда медленно разрушает и дело, и отношения.</p>
-<h4>Правило 5. Деньги любят расписание</h4>
-<p>Вложения, начисления и возвраты живут по календарю, а не по обстоятельствам. График платежей и дат возврата — это не бюрократия, а способ снять с дружбы нагрузку переговоров: когда всё написано, не нужно каждый раз «договариваться заново», рискуя задеть чувства. Дисциплина расписания — самая дешёвая форма уважения к партнёру.</p>
-<h4>Правило 6. Протокол конфликта — заранее</h4>
-<p>Хорошие партнёры договариваются не только о том, как работать, но и о том, как спорить: сколько времени даётся на обсуждение разногласия, кто принимает финальное решение в какой зоне, что происходит, если один хочет выйти. Конфликт с процедурой перестаёт быть личным и становится задачей. Конфликт без процедуры всегда бьёт по дружбе.</p>
-<h4>Правило 7. Бумаги — это форма уважения</h4>
-<p>Простая письменная форма: договорённость на одну страницу, график вложений и возвратов, расписка или чек на каждую операцию. Многие друзья воспринимают бумаги как недоверие, а на деле это наоборот: бумага фиксирует то, что оба уже решили, и бережёт память от искажений. Через год никто не помнит деталей разговора — помнят запись.</p>
-<h4>Когда с друзьями бизнес начинать НЕ стоит</h4>
-<p>Есть красные флаги, при которых дружбу лучше беречь: друг избегает разговора о цифрах и отшучивается; предлагает «всё на доверии, зачем бумаги»; уже имел истории с невозвратом долгов близким; смешивает личные обиды с рабочими вопросами; хочет вложить деньги, происхождение которых не может объяснить. Любой один флаг — повод вежливо отказаться и остаться друзьями.</p>
-<h4>Три истории, которые вы наверняка слышали</h4>
-<p><strong>История первая.</strong> Вложились поровну, прибыль делили «на глаз». Через год один считал, что работал больше, и забрал себе больше. Дружба кончилась раньше, чем бизнес. Чего не хватило: формулы дележа, записанной одной строкой в первый день.</p>
-<p><strong>История вторая.</strong> Друг одолжил из оборота «до зарплаты» три раза. На четвёртый раз оборота не хватило на закупку, сделка сорвалась, виноватых искали вечером на кухне. Чего не хватило: правила, что деньги партнёрства не выходят из оборота до срока.</p>
-<p><strong>История третья.</strong> Всё шло хорошо, пока один не решил выйти внезапно и забрать всё сразу. Второй остался без товара и без денег на сезон. Чего не хватило: заранее описанного сценария выхода — срок, порядок возврата, замена партнёра.</p>
-<p>Во всех трёх историях людей не губила жадность. Их губило отсутствие страницы, на которой правила были записаны до начала.</p>
-<h4>Чек-лист: что обсудить до первого рубля</h4>
-<ul>
-<li><strong>Сроки:</strong> когда деньги входят и когда возвращаются.</li>
-<li><strong>Доли:</strong> как делится прибыль — формулой, а не настроением.</li>
-<li><strong>Прозрачность:</strong> где оба видят движение денег.</li>
-<li><strong>Роли:</strong> кто за что отвечает и кто решает в спорной зоне.</li>
-<li><strong>Исключения:</strong> договорённость, что их не бывает.</li>
-<li><strong>Выход:</strong> сценарий выхода и форс-мажора заранее.</li>
-<li><strong>Бумаги:</strong> одна страница договорённости и записи по каждой операции.</li>
-</ul>
-<h4>Итог</h4>
-<p>Бизнес с друзьями — не запретная тема, а задача со звёздочкой. Она решается теми же инструментами, что и любой серьёзный бизнес: ясностью, расписанием и прозрачностью, — плюс одним бонусом, которого нет ни у каких других партнёров: капиталом доверия, накопленным годами дружбы. Деньги, положенные на систему, дружбу не проверяют — они её укрепляют. Ломают не деньги. Ломает отсутствие правил.</p>
-</div>
-</div>
-
-<!-- Настройки -->
 <div id="settingsTab" class="tab-content">
 <h2>⚙️ Настройки</h2>
 <div class="result-box">
@@ -431,7 +388,7 @@ body { font-family: 'DM Sans', sans-serif; background: #f4f7f4; color: #1a1a1a; 
 </div>
 <div class="result-box">
 <h3>🗄 Резервная копия базы</h3>
-<p style="color:#666; margin-bottom:14px;">Скачай файлы базы себе на Mac — на случай любых сбоев. Данные клиентов и инвесторов хранятся отдельно от админки.</p>
+<p style="color:#666; margin-bottom:14px;">Скачай файлы базы себе на Mac — на случай любых сбоев.</p>
 <div style="display:flex; gap:10px; flex-wrap:wrap;">
 <button class="btn btn-outline" onclick="backupFile('clients.json')" style="width:auto;">⬇ clients.json</button>
 <button class="btn btn-outline" onclick="backupFile('investors.json')" style="width:auto;">⬇ investors.json</button>
@@ -468,6 +425,27 @@ function fmtDate(iso) { return new Date(iso).toLocaleDateString('ru-RU'); }
 function todayISO() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 function fillIncomeSelect(sel, current) {
 sel.innerHTML = '<option value="">Выбрать...</option>' + INCOME_OPTIONS.map(function(o){ return '<option value="' + o + '"' + (o === current ? ' selected' : '') + '>' + o + '</option>'; }).join('');
+}
+
+/* ===== Рейтинг клиента ===== */
+function clientRating(c) {
+const today = new Date(); today.setHours(0,0,0,0);
+let missed = 0, late = 0, partial = 0;
+(c.schedule || []).forEach(function(p) {
+const sum = Number(p.sum) || 0, paid = Number(p.paidSum) || 0;
+const dl = new Date(p.date); dl.setDate(dl.getDate() + 3);
+const overdue = today > dl;
+if (paid >= sum && sum > 0) { if (!p.bonusGiven) late++; }
+else if (paid > 0) { if (overdue) missed++; else partial++; }
+else if (overdue) missed++;
+});
+let score = 100 - missed * 15 - late * 7 - partial * 4;
+score = Math.max(0, Math.min(100, score));
+let label, cls, color;
+if (score >= 90) { label = 'Отличный'; cls = 'great'; color = '#2e7d32'; }
+else if (score >= 70) { label = 'Хороший'; cls = 'good'; color = '#ef6c00'; }
+else { label = 'Плохой'; cls = 'bad'; color = '#c62828'; }
+return { score: score, missed: missed, late: late, partial: partial, label: label, cls: cls, color: color };
 }
 
 function loadToken() { const s = localStorage.getItem('yunur_token'); if (s) { document.getElementById('githubToken').value = s; document.getElementById('rememberToken').checked = true; } }
@@ -516,8 +494,8 @@ switchTab('overview');
 function switchTab(tabName) {
 document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active','investors-tab'); });
 document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
-const map = { overview:0, newClient:1, payments:2, collections:3, investors:4, articles:5, settings:6 };
-const ids = ['overviewTab','newClientTab','paymentsTab','collectionsTab','investorsTab','articlesTab','settingsTab'];
+const map = { overview:0, newClient:1, payments:2, collections:3, investors:4, settings:5 };
+const ids = ['overviewTab','newClientTab','paymentsTab','collectionsTab','investorsTab','settingsTab'];
 document.querySelectorAll('.tab')[map[tabName]].classList.add('active');
 if (tabName === 'investors') document.getElementById('investorsTabBtn').classList.add('investors-tab');
 document.getElementById(ids[map[tabName]]).classList.add('active');
@@ -532,10 +510,9 @@ else { st.textContent = '⚠️ Токен не сохранён — автос�
 }
 }
 
-/* ===== Обзор ===== */
 function investorReturned(inv, clients) {
 const by = {};
-(inv.deals || []).forEach(function(d){ if (d.clientHash) { (by[d.clientHash] = by[d.clientHash] || []).push(d); } });
+(inv.deals || []).forEach(function(d) { if (d.clientHash) { (by[d.clientHash] = by[d.clientHash] || []).push(d); } });
 let ret = 0;
 Object.keys(by).forEach(function(h) {
 const c = clients.find(function(x){ return x.hash === h; });
@@ -561,26 +538,23 @@ const feedEl = document.getElementById('ovFeed');
 statsEl.innerHTML = '<div class="ov-empty">Загрузка…</div>';
 attEl.innerHTML = ''; feedEl.innerHTML = '';
 try {
-const results = await Promise.all([
-fetch('data/clients.json?' + Date.now()),
-fetch('data/investors.json?' + Date.now())
-]);
+const results = await Promise.all([fetch('data/clients.json?' + Date.now()), fetch('data/investors.json?' + Date.now())]);
 const clients = results[0].ok ? await results[0].json() : [];
 const investors = results[1].ok ? await results[1].json() : [];
 window.allClients = clients;
-
 const today = new Date(); today.setHours(0,0,0,0);
 const tISO = todayISO();
 const weekEnd = new Date(today); weekEnd.setDate(weekEnd.getDate() + 7);
 let todaySum = 0, todayCount = 0, weekSum = 0, weekCount = 0, overSum = 0, overCount = 0;
-let paidTotal = 0, contractTotal = 0, activeCount = 0;
+let paidTotal = 0, contractTotal = 0, activeCount = 0, badCount = 0;
 const attention = [];
 const feed = [];
-
 clients.forEach(function(c) {
 contractTotal += Number(c.total) || 0;
 const status = getClientStatus(c);
 if (status !== 'завершён') activeCount++;
+const rt = clientRating(c);
+if (rt.score < 70 && status !== 'завершён') badCount++;
 let cOver = 0, cOverDays = 0, cToday = 0, cWeek = 0, nextDue = null;
 (c.schedule || []).forEach(function(p) {
 const paid = Number(p.paidSum) || 0;
@@ -591,17 +565,13 @@ if (need <= 0) return;
 const pd = new Date(p.date); const dl = new Date(pd); dl.setDate(dl.getDate() + 3);
 if (p.date === tISO) { todaySum += need; todayCount++; cToday += need; }
 if (pd >= today && pd <= weekEnd) { weekSum += need; weekCount++; cWeek += need; }
-if (today > dl) {
-const days = Math.floor((today - dl) / 86400000);
-overSum += need; overCount++; cOver += need; cOverDays = Math.max(cOverDays, days);
-}
+if (today > dl) { const days = Math.floor((today - dl) / 86400000); overSum += need; overCount++; cOver += need; cOverDays = Math.max(cOverDays, days); }
 if (!nextDue) nextDue = { date: p.date, need: need };
 });
 if (cOver > 0) attention.push({ c: c, kind: 'late', days: cOverDays, sum: cOver, date: nextDue ? nextDue.date : '' });
 else if (cToday > 0) attention.push({ c: c, kind: 'today', days: 0, sum: cToday, date: tISO });
 else if (cWeek > 0 && nextDue) attention.push({ c: c, kind: 'week', days: 0, sum: cWeek, date: nextDue.date });
 });
-
 let taken = 0, returned = 0;
 investors.forEach(function(inv) {
 (inv.transactions || []).forEach(function(t) {
@@ -615,15 +585,14 @@ returned += investorReturned(inv, clients);
 });
 const inTurnover = Math.max(0, taken - returned);
 const pct = contractTotal > 0 ? Math.min(100, Math.round(paidTotal / contractTotal * 100)) : 0;
-
 statsEl.innerHTML =
 '<div class="stat-card warn"><div class="stat-label">Сегодня к оплате</div><div class="stat-value">' + fmt(todaySum) + ' ₽</div><div class="stat-sub">' + todayCount + ' платёж(ей)</div></div>' +
 '<div class="stat-card gold"><div class="stat-label">За 7 дней</div><div class="stat-value">' + fmt(weekSum) + ' ₽</div><div class="stat-sub">' + weekCount + ' платёж(ей)</div></div>' +
 '<div class="stat-card danger"><div class="stat-label">Просрочено</div><div class="stat-value">' + fmt(overSum) + ' ₽</div><div class="stat-sub">' + overCount + ' платёж(ей)</div></div>' +
 '<div class="stat-card"><div class="stat-label">Активных клиентов</div><div class="stat-value">' + activeCount + '</div><div class="stat-sub">всего договоров: ' + clients.length + '</div></div>' +
+'<div class="stat-card danger"><div class="stat-label">Плохих клиентов</div><div class="stat-value">' + badCount + '</div><div class="stat-sub">рейтинг ниже 70</div></div>' +
 '<div class="stat-card info"><div class="stat-label">Собрано всего</div><div class="stat-value">' + fmt(paidTotal) + ' ₽</div><div class="stat-sub">' + pct + '% от ' + fmt(contractTotal) + ' ₽</div><div class="stat-bar"><div style="width:' + pct + '%"></div></div></div>' +
 '<div class="stat-card gold"><div class="stat-label">В обороте инвесторов</div><div class="stat-value">' + fmt(inTurnover) + ' ₽</div><div class="stat-sub">возвращено: ' + fmt(returned) + ' ₽</div></div>';
-
 attention.sort(function(a, b) {
 const rank = { late: 0, today: 1, week: 2 };
 if (rank[a.kind] !== rank[b.kind]) return rank[a.kind] - rank[b.kind];
@@ -639,7 +608,6 @@ return '<div class="att-row"><span class="att-name">' + a.c.name + '</span>' + b
 '<button class="att-btn wa" onclick="copyReminder(\'' + a.c.hash + '\')">📋 WhatsApp</button></div>';
 }).join('') + (attention.length > 8 ? '<div class="ov-empty">и ещё ' + (attention.length - 8) + ' — смотри в Сборах</div>' : '');
 }
-
 feed.sort(function(a, b) { return new Date(b.date) - new Date(a.date); });
 if (feed.length === 0) feedEl.innerHTML = '<div class="ov-empty">Операций пока нет</div>';
 else feedEl.innerHTML = feed.slice(0, 12).map(function(e) {
@@ -688,7 +656,6 @@ navigator.clipboard.writeText(msg).then(function(){ toast('📋 Текст ск�
 } else window.prompt('Скопируй текст:', msg);
 }
 
-/* ===== Новый клиент ===== */
 function setMode(mode) {
 currentMode = mode;
 const baseBtn = document.getElementById('modeBase'), miniBtn = document.getElementById('modeMini');
@@ -809,7 +776,6 @@ if (saved) toast('Клиент сохранён ✓'); else toast('Не сохр
 }
 function copyWaText() { navigator.clipboard.writeText(document.getElementById('waText').textContent).then(function(){ toast('📋 Скопировано!'); }); }
 
-/* ===== Платежи / оплаты ===== */
 async function findClient() {
 const phone = document.getElementById('payPhone').value.trim();
 const code = document.getElementById('payCode').value.trim();
@@ -824,7 +790,8 @@ window.currentPayClient = found;
 displayClient(found);
 }
 function displayClient(client) {
-document.getElementById('clientInfo').innerHTML = '<p><strong>Имя:</strong> ' + client.name + '</p><p><strong>Товар:</strong> ' + client.item + '</p><p><strong>Доход:</strong> ' + (client.income || '—') + '</p><p><strong>Общая сумма:</strong> ' + fmt(client.total) + ' ₽</p><p><strong>Бонус:</strong> ' + (client.bonus || 0) + ' ₽</p>';
+const rt = clientRating(client);
+document.getElementById('clientInfo').innerHTML = '<p><strong>Имя:</strong> ' + client.name + '</p><p><strong>Товар:</strong> ' + client.item + '</p><p><strong>Доход:</strong> ' + (client.income || '—') + '</p><p><strong>Общая сумма:</strong> ' + fmt(client.total) + ' ₽</p><p><strong>Бонус:</strong> ' + (client.bonus || 0) + ' ₽</p><p><strong>Рейтинг:</strong> <span class="rate-pill ' + rt.cls + '">' + rt.score + '</span> ' + rt.label + '</p>';
 renderPayRows(document.getElementById('scheduleBody'), client);
 document.getElementById('payResult').classList.remove('hidden');
 }
@@ -903,7 +870,6 @@ if (window.currentPayClient && window.currentPayClient.hash === hash && document
 if (document.getElementById('collectionsTab').classList.contains('active') && document.getElementById('clientProfile').classList.contains('hidden')) renderCollectionsList();
 }
 
-/* ===== Сборы ===== */
 function getClientStatus(client) {
 const today = new Date(); today.setHours(0,0,0,0);
 const sch = client.schedule || [];
@@ -921,6 +887,7 @@ const weekEnd = new Date(today); weekEnd.setDate(weekEnd.getDate() + 7);
 let overCount = 0, overSum = 0, weekCount = 0, weekSum = 0;
 window.colRows = clients.map(function(c) {
 const status = getClientStatus(c);
+const rt = clientRating(c);
 let oC = 0, oS = 0, oDays = 0, tC = 0, tS = 0, wC = 0, wS = 0, nearest = null, paid = 0;
 (c.schedule || []).forEach(function(p) {
 const pd = Number(p.paidSum) || 0; paid += pd;
@@ -932,7 +899,7 @@ if (p.date === tISO) { tC++; tS += need; }
 if (pdDate >= today && pdDate <= weekEnd) { wC++; wS += need; weekCount++; weekSum += need; }
 if (!nearest || pdDate < new Date(nearest.date)) nearest = { date: p.date, need: need };
 });
-return { c: c, status: status, oC: oC, oS: oS, oDays: oDays, tC: tC, tS: tS, wC: wC, wS: wS, nearest: nearest, debt: (Number(c.total) || 0) - paid };
+return { c: c, status: status, rt: rt, oC: oC, oS: oS, oDays: oDays, tC: tC, tS: tS, wC: wC, wS: wS, nearest: nearest, debt: (Number(c.total) || 0) - paid };
 });
 document.getElementById('collectionsSummary').innerHTML = '<strong>Просрочено:</strong> ' + overCount + ' плат. на ' + fmt(overSum) + ' ₽ · <strong>За 7 дней:</strong> ' + weekCount + ' плат. на ' + fmt(weekSum) + ' ₽';
 renderCollectionsList();
@@ -955,12 +922,14 @@ if (f === 'all') return r.status !== 'завершён';
 if (f === 'overdue') return r.oC > 0;
 if (f === 'today') return r.tC > 0;
 if (f === 'week') return r.wC > 0;
+if (f === 'bad') return r.rt.score < 70;
 if (f === 'done') return r.status === 'завершён';
 return true;
 });
 if (q) rows = rows.filter(function(r){ return (r.c.name + ' ' + (r.c.phoneTail || '') + ' ' + (r.c.item || '')).toLowerCase().includes(q); });
 if (sort === 'name') rows.sort(function(a,b){ return a.c.name.localeCompare(b.c.name, 'ru'); });
 else if (sort === 'debt') rows.sort(function(a,b){ return b.debt - a.debt; });
+else if (sort === 'rating') rows.sort(function(a,b){ return a.rt.score - b.rt.score; });
 else rows.sort(function(a,b) {
 const ra = a.oC > 0 ? 0 : a.tC > 0 ? 1 : a.wC > 0 ? 2 : 3;
 const rb = b.oC > 0 ? 0 : b.tC > 0 ? 1 : b.wC > 0 ? 2 : 3;
@@ -970,7 +939,7 @@ if (a.nearest && b.nearest) return new Date(a.nearest.date) - new Date(b.nearest
 return 0;
 });
 tbody.innerHTML = '';
-if (rows.length === 0) { tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#98a898; padding:20px;">Никого не найдено</td></tr>'; return; }
+if (rows.length === 0) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#98a898; padding:20px;">Никого не найдено</td></tr>'; return; }
 rows.forEach(function(r) {
 const tr = document.createElement('tr');
 tr.style.cursor = 'pointer';
@@ -981,18 +950,18 @@ if (r.wC > 0 && r.tC === 0) badges += '<span class="att-badge week">неделя
 if (!badges) badges = '<span style="color:#9e9e9e;">—</span>';
 const nearestText = r.nearest ? fmtDate(r.nearest.date) + ' / ' + fmt(r.nearest.need) + ' ₽' : '—';
 const statusColor = r.status === 'просрочен' ? '#c62828' : r.status === 'активен' ? '#1b5e20' : '#9e9e9e';
-tr.innerHTML = '<td style="font-weight:600;">' + r.c.name + '</td><td>…' + (r.c.phoneTail || '???') + '</td><td style="color:' + statusColor + '; font-weight:600;">' + r.status + '</td><td>' + badges + '</td><td style="font-weight:600;">' + fmt(r.debt) + ' ₽</td><td>' + nearestText + '</td>';
+tr.innerHTML = '<td style="font-weight:700; font-size:15px;">' + r.c.name + '</td><td>…' + (r.c.phoneTail || '???') + '</td><td><span class="rate-pill ' + r.rt.cls + '">' + r.rt.score + '</span></td><td style="color:' + statusColor + '; font-weight:600;">' + r.status + '</td><td>' + badges + '</td><td style="font-weight:600;">' + fmt(r.debt) + ' ₽</td><td>' + nearestText + '</td>';
 tr.onclick = function(){ openClientProfile(r.c.hash); };
 tbody.appendChild(tr);
 });
 }
 function exportCollectionsCSV() {
 fetch('data/clients.json?' + Date.now()).then(function(r){ return r.json(); }).then(function(clients) {
-let csv = '\uFEFF' + 'имя;хвост;статус;остаток;доход;ближайший платеж\n';
+let csv = '\uFEFF' + 'имя;хвост;рейтинг;статус;остаток;доход;ближайший платеж\n';
 clients.forEach(function(c) {
 const paid = (c.schedule || []).reduce(function(s,p){ return s + (Number(p.paidSum) || 0); }, 0);
 const due = nextDue(c);
-csv += c.name + ';' + (c.phoneTail || '???') + ';' + getClientStatus(c) + ';' + ((Number(c.total) || 0) - paid) + ';' + (c.income || '') + ';' + (due ? due.date : '-') + '\n';
+csv += c.name + ';' + (c.phoneTail || '???') + ';' + clientRating(c).score + ';' + getClientStatus(c) + ';' + ((Number(c.total) || 0) - paid) + ';' + (c.income || '') + ';' + (due ? due.date : '-') + '\n';
 });
 const a = document.createElement('a');
 a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
@@ -1001,7 +970,6 @@ toast('CSV скачан ✓');
 });
 }
 
-/* ===== Профиль клиента ===== */
 function openClientProfile(hash) {
 window.currentProfileHash = hash;
 document.getElementById('collectionsList').style.display = 'none';
@@ -1020,15 +988,29 @@ function renderClientProfile() {
 const c = (window.allClients || []).find(function(x){ return x.hash === window.currentProfileHash; });
 if (!c) { closeClientProfile(); return; }
 const due = nextDue(c);
+const rt = clientRating(c);
 const paid = (c.schedule || []).reduce(function(s,p){ return s + (Number(p.paidSum) || 0); }, 0);
+const debt = Math.max(0, (Number(c.total) || 0) - paid);
 document.getElementById('pfAvatar').textContent = (c.name || '?').slice(0,1).toUpperCase();
 document.getElementById('pfName').textContent = c.name;
 document.getElementById('pfSub').textContent = '…' + (c.phoneTail || '???') + ' · ' + getClientStatus(c) + (due && due.overdueDays > 0 ? ' · просрочка ' + due.overdueDays + ' дн.' : '');
+const C = 2 * Math.PI * 26;
+const fill = document.getElementById('pfRateFill');
+fill.style.stroke = rt.color;
+fill.style.strokeDasharray = C;
+fill.style.strokeDashoffset = C;
+requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.strokeDashoffset = C * (1 - rt.score / 100); }); });
+const num = document.getElementById('pfRateNum');
+num.textContent = rt.score; num.style.color = rt.color;
+const lbl = document.getElementById('pfRateLabel');
+lbl.textContent = rt.label; lbl.className = 'rate-label rate-' + rt.cls;
 document.getElementById('pfItem').textContent = c.item || '—';
 document.getElementById('pfIncome').textContent = c.income || '—';
 document.getElementById('pfMode').textContent = c.mode === 'mini' ? 'Мини' : 'База';
 document.getElementById('pfTotal').textContent = fmt(c.total) + ' ₽';
 document.getElementById('pfPaid').textContent = fmt(paid) + ' ₽';
+document.getElementById('pfDebt').textContent = fmt(debt) + ' ₽';
+document.getElementById('pfOverdue').textContent = rt.missed + ' шт.' + (rt.late > 0 ? ' · опозданий: ' + rt.late : '');
 document.getElementById('pfBonus').textContent = (c.bonus || 0) + ' ₽';
 document.getElementById('pfRef').textContent = (c.refCode || '—') + (c.refBy ? ' ← ' + c.refBy : '');
 renderPayRows(document.getElementById('pfPayBody'), c);
@@ -1057,7 +1039,6 @@ if (saved) toast('✅ Сохранено в базе'); else toast('❌ Не с�
 renderClientProfile();
 }
 
-/* ===== Инвесторы ===== */
 async function loadInvestors() {
 try {
 const resp = await fetch('data/investors.json?' + Date.now());
@@ -1165,7 +1146,7 @@ sel.innerHTML = '<option value="">Загрузка...</option>';
 try {
 const clients = await (await fetch('data/clients.json?' + Date.now())).json();
 window.allClients = clients;
-sel.innerHTML = '<option value="">Выбрать клиента...</option>' + clients.map(function(c){ return '<option value="' + c.hash + '">' + c.name + (c.item ? ' (' + c.item + ')' : '') + '</option>'; }).join('');
+sel.innerHTML = '<option value="">Выбрать клиента...</option>' + clients.map(function(c){ return '<option value="' + c.hash + '">' + c.name + (c.item ? ' (' + c.item + ')' : '') + ' · рейтинг ' + clientRating(c).score + '</option>'; }).join('');
 } catch (e) { sel.innerHTML = '<option value="">Ошибка загрузки</option>'; }
 updateDealOptions();
 }
@@ -1226,7 +1207,7 @@ const depPct = parseInt(document.getElementById('takeBaseDeposit').value) || par
 const term = parseInt(document.getElementById('takeTerm').value);
 const sel = document.getElementById('takeClientSelect');
 const clientHash = sel.value;
-const clientName = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+const clientName = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text.split(' · рейтинг')[0] : '';
 if (!productName || !amount || !depPct || !term) { alert('Заполните все поля'); return; }
 if (!clientHash) { alert('Выберите клиента!'); return; }
 const inv = currentInvestors[selectedInvestorIndex];
@@ -1284,7 +1265,6 @@ a.download = 'investors.csv'; a.click(); URL.revokeObjectURL(a.href);
 toast('CSV скачан ✓');
 }
 
-/* ===== Настройки ===== */
 function saveSettingsToken() {
 const t = document.getElementById('settingsToken').value.trim();
 const st = document.getElementById('tokenStatus');
