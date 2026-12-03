@@ -86,42 +86,117 @@
         "date": "2026-09-07",
         "sum": 11610,
         "paid": true,
-        "bonusGiven": true
+        "bonusGiven": false,
+        "paidSum": 11610,
+        "paidAt": "2026-11-07",
+        "bonusAmount": 0
       },
       {
         "date": "2026-10-07",
         "sum": 11610,
         "paid": true,
-        "paidSum": 8800
+        "paidSum": 11610,
+        "paidAt": "2026-12-07",
+        "bonusGiven": false,
+        "bonusAmount": 0
       },
       {
         "date": "2026-11-07",
         "sum": 11610,
         "paid": true,
-        "paidSum": 11610
+        "paidSum": 11610,
+        "paidAt": "2026-12-07",
+        "bonusGiven": false,
+        "bonusAmount": 0
       },
       {
         "date": "2026-12-07",
         "sum": 11610,
         "paid": true,
-        "paidSum": 14420,
-        "bonusGiven": true
+        "paidSum": 11610,
+        "bonusGiven": false,
+        "paidAt": "2027-02-07",
+        "bonusAmount": 0
       },
       {
         "date": "2027-01-07",
         "sum": 11610,
         "paid": true,
-        "paidSum": 2810
+        "paidSum": 11610,
+        "paidAt": "2027-02-07",
+        "bonusGiven": false,
+        "bonusAmount": 0
       },
       {
         "date": "2027-02-07",
         "sum": 11610,
         "paid": true,
-        "paidSum": 44000,
-        "bonusGiven": true
+        "paidSum": 11610,
+        "bonusGiven": true,
+        "paidAt": "2027-02-07",
+        "bonusAmount": 92.88
       }
     ],
-    "bonus": 560.24
+    "bonus": 92.88,
+    "receipts": [
+      {
+        "id": "r_mx7u3wfjqu2s1",
+        "date": "2026-10-07",
+        "amount": 8800,
+        "txn": "",
+        "by": "миграция",
+        "note": "перенос из старой базы",
+        "seq": 1
+      },
+      {
+        "id": "r_mx7u3wfjg6fjb",
+        "date": "2026-11-07",
+        "amount": 11610,
+        "txn": "",
+        "by": "миграция",
+        "note": "перенос из старой базы",
+        "seq": 2
+      },
+      {
+        "id": "r_mx7u3wfjaep8w",
+        "date": "2026-12-07",
+        "amount": 14420,
+        "txn": "",
+        "by": "миграция",
+        "note": "перенос из старой базы",
+        "seq": 3
+      },
+      {
+        "id": "r_mx7u3wfjo2gqg",
+        "date": "2027-01-07",
+        "amount": 2810,
+        "txn": "",
+        "by": "миграция",
+        "note": "перенос из старой базы",
+        "seq": 4
+      },
+      {
+        "id": "r_mx7u3wfjatjrb",
+        "date": "2027-02-07",
+        "amount": 44000,
+        "txn": "",
+        "by": "миграция",
+        "note": "перенос из старой базы",
+        "seq": 5
+      }
+    ],
+    "refunds": [
+      {
+        "id": "rf_mx7u4xundsm9w",
+        "date": "2026-12-03",
+        "amount": 11980,
+        "by": "Алексей"
+      }
+    ],
+    "__migrated": true,
+    "paidTotal": 69660,
+    "wallet": 0,
+    "debt": 0
   },
   {
     "hash": "9ae4198edb3f27eb6a6c4865c2dbf2a5f86801739579f2f622055c181ae7dc2f",
