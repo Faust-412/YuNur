@@ -1,965 +1,393 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мои платежи — YuNur</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
-    <style>
-        :root {
-            --header-bg: #1b4332;
-            --accent-color: #2d6a4f;
-            --bg-color: #f2f7f4;
-            --text-color: #1b4332;
-            --card-bg: #ffffff;
-            --white: #ffffff;
-            --gold: #d4af37;
-            --gold-light: #f4e5b0;
-            --deep-green-dark: #0a1f17;
-            --deep-green-mid: #1b4332;
-            --deep-green-light: #2d6a4f;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.5;
-            font-size: 16px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        header {
-            background-color: var(--header-bg);
-            color: var(--white);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 45px;
-            border-radius: 8px;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: opacity 0.3s;
-        }
-
-        nav a:hover {
-            opacity: 0.8;
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--white);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        .header-btn {
-            background: var(--white);
-            color: var(--header-bg);
-            padding: 10px 24px;
-            border-radius: 40px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: opacity 0.3s;
-        }
-
-        .header-btn:hover {
-            opacity: 0.9;
-        }
-
-        .catalog-btn {
-            background: transparent;
-            color: var(--white);
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            cursor: pointer;
-            margin-right: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .catalog-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .catalog-btn-icon {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .catalog-btn-icon span {
-            display: block;
-            width: 18px;
-            height: 2px;
-            background: var(--white);
-            border-radius: 1px;
-        }
-
-        .catalog-dropdown {
-            position: fixed;
-            top: 80px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-10px);
-            background: var(--white);
-            border: 1px solid var(--accent-color);
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(27, 67, 50, 0.2);
-            z-index: 999;
-            display: none;
-            overflow: hidden;
-            max-width: 900px;
-            width: calc(100vw - 40px);
-        }
-
-        .catalog-dropdown.active {
-            display: block;
-            animation: dropdownFade 0.2s ease forwards;
-        }
-
-        @keyframes dropdownFade {
-            from {
-                opacity: 0;
-                transform: translateX(-50%) translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
-            }
-        }
-
-        .catalog-dropdown-content {
-            display: flex;
-            padding: 1.5rem;
-            gap: 1.5rem;
-        }
-
-        .catalog-categories {
-            min-width: 220px;
-            border-right: 1px solid rgba(27, 67, 50, 0.1);
-            padding-right: 1.5rem;
-        }
-
-        .catalog-category {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 12px 16px;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-weight: 500;
-            color: var(--text-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .catalog-category:hover {
-            background: var(--bg-color);
-        }
-
-        .catalog-category.active {
-            background: var(--accent-color);
-            color: var(--white);
-        }
-
-        .catalog-category-icon {
-            font-size: 1.3rem;
-        }
-
-        .catalog-brands {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .catalog-brands-title {
-            font-size: 0.85rem;
-            color: var(--accent-color);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .catalog-brands-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .catalog-brand-btn {
-            background: transparent;
-            color: var(--accent-color);
-            padding: 8px 16px;
-            border-radius: 25px;
-            border: 1px solid var(--accent-color);
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .catalog-brand-btn:hover {
-            background: var(--accent-color);
-            color: var(--white);
-        }
-
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.3);
-            z-index: 998;
-            display: none;
-        }
-
-        .overlay.active {
-            display: block;
-        }
-
-        /* ==================== PAYMENTS PAGE ==================== */
-        .payments-hero {
-            background: radial-gradient(ellipse at center, var(--deep-green-light) 0%, var(--deep-green-mid) 40%, var(--deep-green-dark) 100%);
-            color: var(--white);
-            padding: 80px 0 60px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .payments-hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            right: -50%;
-            bottom: -50%;
-            background-image: 
-                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.12) 0%, transparent 40%);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .payments-hero h1 {
-            font-size: 48px;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            color: #ffffff;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
-            position: relative;
-            z-index: 3;
-        }
-
-        .payments-section {
-            padding: 60px 0;
-        }
-
-        .login-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 2.5rem;
-            max-width: 450px;
-            margin: 0 auto;
-            box-shadow: 0 10px 40px rgba(27, 67, 50, 0.15);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .login-card h2 {
-            font-size: 1.5rem;
-            color: var(--header-bg);
-            margin-bottom: 1.5rem;
-            text-align: center;
-        }
-
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 500;
-            color: var(--text-color);
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 14px 18px;
-            border: 2px solid rgba(27, 67, 50, 0.2);
-            border-radius: 12px;
-            font-size: 1rem;
-            font-family: 'DM Sans', sans-serif;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--accent-color);
-        }
-
-        .form-group input::placeholder {
-            color: rgba(27, 67, 50, 0.4);
-        }
-
-        .btn-login {
-            width: 100%;
-            background: var(--header-bg);
-            color: var(--white);
-            padding: 16px;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-family: 'DM Sans', sans-serif;
-        }
-
-        .btn-login:hover {
-            background: var(--accent-color);
-            transform: translateY(-2px);
-        }
-
-        .error-message {
-            background: rgba(239, 83, 80, 0.1);
-            color: #c62828;
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-top: 1rem;
-            font-size: 0.9rem;
-            display: none;
-        }
-
-        .error-message.show {
-            display: block;
-        }
-
-        /* Cabinet styles */
-        .cabinet-container {
-            display: none;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .cabinet-container.active {
-            display: block;
-        }
-
-        .cabinet-header {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 20px rgba(27, 67, 50, 0.1);
-            border-left: 4px solid var(--gold);
-        }
-
-        .cabinet-header h2 {
-            font-size: 1.8rem;
-            color: var(--header-bg);
-            margin-bottom: 0.5rem;
-        }
-
-        .cabinet-item {
-            font-size: 1.1rem;
-            color: var(--text-color);
-        }
-
-        .cabinet-total {
-            font-size: 1.3rem;
-            color: var(--accent-color);
-            font-weight: 600;
-            margin-top: 0.5rem;
-        }
-
-        .progress-section {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 20px rgba(27, 67, 50, 0.1);
-        }
-
-        .progress-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-color);
-            margin-bottom: 1rem;
-        }
-
-        .progress-bar-container {
-            background: rgba(27, 67, 50, 0.1);
-            border-radius: 10px;
-            height: 24px;
-            overflow: hidden;
-            margin-bottom: 0.75rem;
-        }
-
-        .progress-bar {
-            background: linear-gradient(90deg, var(--accent-color), var(--gold));
-            height: 100%;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-        }
-
-        .progress-text {
-            font-size: 0.95rem;
-            color: var(--text-color);
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .info-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 20px rgba(27, 67, 50, 0.1);
-        }
-
-        .info-card-label {
-            font-size: 0.85rem;
-            color: rgba(27, 67, 50, 0.7);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-        }
-
-        .info-card-value {
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: var(--header-bg);
-        }
-
-        .info-card-value.gold {
-            color: var(--gold);
-        }
-
-        .bonus-section {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(244, 229, 176, 0.2));
-            border: 2px solid var(--gold);
-            border-radius: 20px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .bonus-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--header-bg);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .bonus-title::before {
-            content: '★';
-            color: var(--gold);
-            font-size: 1.4rem;
-        }
-
-        .bonus-stats {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        .bonus-stat {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .bonus-stat-label {
-            font-size: 0.9rem;
-            color: rgba(27, 67, 50, 0.7);
-            margin-bottom: 0.25rem;
-        }
-
-        .bonus-stat-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--gold);
-        }
-
-        .btn-whatsapp {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            background: #25D366;
-            color: var(--white);
-            padding: 16px 32px;
-            border-radius: 40px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            font-family: 'DM Sans', sans-serif;
-        }
-
-        .btn-whatsapp:hover {
-            background: #1ebc57;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-        }
-
-        .whatsapp-container {
-            text-align: center;
-            padding: 1rem 0;
-        }
-
-        @media (max-width: 768px) {
-            .payments-hero h1 {
-                font-size: 32px;
-            }
-
-            .login-card {
-                padding: 1.5rem;
-            }
-
-            .cabinet-header,
-            .progress-section,
-            .info-card,
-            .bonus-section {
-                padding: 1.25rem;
-            }
-
-            nav ul {
-                display: none;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мои платежи — YuNur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--h:#1b4332;--a:#2d6a4f;--a2:#40916c;--bg:#f2f7f4;--ink:#14251c;--muted:#6b7f73;--line:#dce8e0;--gold:#c9a227;--gold2:#e3c05c;--ok:#2e7d32;--warn:#ef6c00;--bad:#c62828}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scrollbar-color:var(--gold) #e6efe9;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#e6efe9}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold2),var(--gold));border-radius:8px;border:2px solid #e6efe9}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-variant-numeric:tabular-nums}
+.container{max-width:1100px;margin:0 auto;padding:0 18px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+header{background:var(--h);color:#fff;padding:14px 0;position:sticky;top:0;z-index:100}
+.hc{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:20px}
+.logo span.badge{background:#fff;color:var(--h);border-radius:10px;padding:6px 10px;font-size:16px}
+nav ul{display:flex;list-style:none;gap:22px}
+nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;opacity:.92}
+nav a:hover{opacity:1;text-decoration:underline}
+.hbtn{background:#fff;color:var(--h);padding:9px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.cat-btn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 14px;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px}
+.cat-btn:hover{background:rgba(255,255,255,.12)}
+.burger{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:98;display:none}
+.overlay.on{display:block}
+.cat{position:fixed;top:74px;left:50%;transform:translateX(-50%);background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(20,50,30,.25);z-index:99;display:none;max-width:760px;width:calc(100vw - 32px);overflow:hidden}
+.cat.on{display:block;animation:up .2s ease both}
+.cat-in{display:flex;gap:18px;padding:18px}
+.cat-cats{min-width:200px;border-right:1px solid var(--line);padding-right:14px}
+.cat-c{padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink);margin-bottom:4px}
+.cat-c:hover{background:var(--bg)}
+.cat-c.on{background:var(--a);color:#fff}
+.cat-title{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--a);font-weight:800;margin-bottom:10px}
+.brands{display:flex;flex-wrap:wrap;gap:8px}
+.brand{border:1px solid var(--a);color:var(--a);padding:7px 14px;border-radius:22px;text-decoration:none;font-size:14px;font-weight:600}
+.brand:hover{background:var(--a);color:#fff}
+main{padding:26px 0 60px}
+.hero{background:linear-gradient(135deg,var(--h),var(--a) 65%,var(--a2));border-radius:20px;padding:26px 24px;color:#fff;position:relative;overflow:hidden;margin-bottom:18px;animation:up .45s ease both}
+.hero::after{content:'';position:absolute;right:-50px;top:-60px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(227,192,92,.35),transparent 70%)}
+.hero h1{font-size:26px;margin-bottom:6px}
+.hero p{color:#d7eadf;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 22px rgba(20,50,30,.08);margin-bottom:16px;animation:up .45s ease both}
+label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.inp{position:relative;margin-bottom:16px}
+.inp input{width:100%;padding:14px 46px 14px 15px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.inp input:focus{outline:none;border-color:var(--gold)}
+.eye{position:absolute;right:13px;top:50%;transform:translateY(-50%);cursor:pointer;opacity:.6;user-select:none}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;transition:.2s}
+.btn-g{background:linear-gradient(135deg,var(--a),var(--h));color:#fff}
+.btn-g:hover{transform:translateY(-1px)}
+.btn-o{background:#fff;border:2px solid var(--a);color:var(--h)}
+.btn-o:hover{background:var(--h);color:#fff}
+.btn-w{background:#e9f7ef;color:#1d8a4a;border:2px solid #b7e4c7}
+.btn-w:hover{background:#1d8a4a;color:#fff}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{width:auto;flex:1;min-width:160px;padding:12px}
+.remember{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:16px;text-transform:none;letter-spacing:0;font-weight:500}
+.remember input{width:18px;height:18px;accent-color:var(--gold)}
+.err{display:none;background:#ffe9e9;color:var(--bad);border-left:4px solid var(--bad);padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px;margin-bottom:14px}
+.note{background:#fff8e1;border-left:4px solid var(--gold);padding:13px 15px;border-radius:10px;font-size:13px;color:#6b5518;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 16px rgba(20,50,30,.07);border-top:4px solid var(--a)}
+.stat.gold{border-top-color:var(--gold)}.stat.ok{border-top-color:var(--ok)}.stat.bad{border-top-color:var(--bad)}
+.stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:800}
+.stat .v{font-size:23px;font-weight:800;margin-top:6px;color:var(--h)}
+.stat.gold .v{color:#a8842a}.stat.bad .v{color:var(--bad)}.stat.ok .v{color:var(--ok)}
+.stat .s{font-size:12px;color:var(--muted);margin-top:4px}
+.bar{height:12px;background:#e6efe9;border-radius:7px;overflow:hidden;margin:8px 0 6px}
+.bar div{height:100%;background:linear-gradient(90deg,var(--a),var(--gold));border-radius:7px;transition:width .8s ease}
+.bar-l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+table{width:100%;border-collapse:collapse}
+th{background:var(--h);color:#fff;font-size:12px;text-align:left;padding:11px 12px}
+td{padding:11px 12px;border-bottom:1px solid var(--line);font-size:14px}
+tr.next{background:#fff8e1}tr.late{background:#fff1f1}tr.done{background:#f1f8f3}
+.s-ok{color:var(--ok);font-weight:700}.s-part{color:var(--warn);font-weight:700}.s-late{color:var(--bad);font-weight:700}.s-wait{color:var(--muted)}
+.chip{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:9px;background:var(--gold);color:#3a2f08;margin-left:6px;text-transform:uppercase}
+.chip.g{background:#d8f0e0;color:#1b5e20}
+.soon{background:linear-gradient(135deg,#fffdf5,#fff8e1);border:2px dashed var(--gold);border-radius:16px;padding:22px;text-align:center;margin-bottom:16px}
+.soon .ic{font-size:34px}
+.soon h3{color:#8a6d1f;font-size:18px;margin:8px 0 6px}
+.soon p{color:#7a6a3a;font-size:14px;max-width:520px;margin:0 auto 14px}
+.soon .btn{max-width:240px;margin:0 auto}
+h2{font-size:18px;color:var(--h);margin-bottom:12px}
+.hide{display:none!important}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7}
+footer{background:var(--h);color:#fff;text-align:center;padding:20px 0;font-size:13px}
+footer a{color:var(--gold2)}
+@media(max-width:860px){
+nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--h);flex-direction:column;gap:0;padding:8px 0}
+nav ul.on{display:flex}nav ul li{text-align:center;padding:10px 0}
+.burger{display:block}.hbtn{display:none}
+.cat{top:0;left:0;transform:none;width:100vw;max-width:none;height:100vh;border-radius:0}
+.cat-in{flex-direction:column;height:100%;overflow:auto}
+.cat-cats{border-right:none;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.cat-c{white-space:nowrap;margin:0}
+}
+@media(max-width:520px){.stat .v{font-size:20px}.hero h1{font-size:21px}}
+@media print{header,footer,.cat,.overlay,.btn,.inp,.remember,.eye,.soon,.foot{display:none!important}.card,.stat,.hero{box-shadow:none;border:1px solid #bbb;background:#fff;color:#111}.hero h1,.hero p,.stat .v{color:#111}th{background:#eee;color:#111}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-    <!-- Шапка -->
-    <header>
-        <div class="container header-content">
-            <a href="index.html" class="logo"><img src="logo.png" alt="YuNur"></a>
-            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
-            <nav>
-                <ul id="nav-menu">
-                    <li><a href="index.html#calculator">Калькулятор</a></li>
-                    <li><a href="index.html#how-it-works">Как это работает</a></li>
-                    <li><a href="rates.html">Курсы валют</a></li>
-                    <li><a href="articles.html">Статьи</a></li>
-                    <li><a href="payments.html">Мои платежи</a></li>
-                </ul>
-            </nav>
-            <button class="catalog-btn" onclick="toggleCatalog()">
-                <span class="catalog-btn-icon">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </span>
-                Каталог
-            </button>
-            <a href="index.html#application" class="header-btn">Оставить заявку</a>
-        </div>
-    </header>
 
-    <!-- Catalog Dropdown -->
-    <div class="overlay" id="catalog-overlay" onclick="closeCatalog()"></div>
-    <div class="catalog-dropdown" id="catalog-dropdown">
-        <div class="catalog-dropdown-content">
-            <div class="catalog-categories">
-                <div class="catalog-category active" data-category="smartphones">
-                    <span class="catalog-category-icon">📱</span>
-                    Smartphones
-                </div>
-                <div class="catalog-category" data-category="laptops">
-                    <span class="catalog-category-icon">💻</span>
-                    Laptops
-                </div>
-                <div class="catalog-category" data-category="electronics">
-                    <span class="catalog-category-icon">🔌</span>
-                    Electronics
-                </div>
-            </div>
-            <div class="catalog-brands">
-                <div class="catalog-brands-title">Бренды</div>
-                <div class="catalog-brands-list" id="brands-list">
-                    <a href="#" class="catalog-brand-btn">Apple</a>
-                    <a href="#" class="catalog-brand-btn">Samsung</a>
-                    <a href="#" class="catalog-brand-btn">Xiaomi</a>
-                    <a href="#" class="catalog-brand-btn">Huawei</a>
-                </div>
-            </div>
-        </div>
-    </div>
+<header>
+<div class="container hc">
+<a href="index.html" class="logo"><span class="badge">Yu</span>YuNur</a>
+<button class="burger" onclick="document.getElementById('nav').classList.toggle('on')">☰</button>
+<nav><ul id="nav">
+<li><a href="index.html#calculator">Калькулятор</a></li>
+<li><a href="index.html#how-it-works">Как это работает</a></li>
+<li><a href="rates.html">Курсы валют</a></li>
+<li><a href="articles.html">Статьи</a></li>
+<li><a href="payments.html">Мои платежи</a></li>
+</ul></nav>
+<button class="cat-btn" onclick="toggleCat()">☰ Каталог</button>
+<a href="index.html#application" class="hbtn">Оставить заявку</a>
+</div>
+</header>
 
-    <!-- Payments Hero -->
-    <section class="payments-hero">
-        <div class="container">
-            <h1>Мои платежи</h1>
-        </div>
-    </section>
+<div class="overlay" id="ov" onclick="toggleCat(false)"></div>
+<div class="cat" id="cat">
+<div class="cat-in">
+<div class="cat-cats" id="cats"></div>
+<div style="flex:1">
+<div class="cat-title">Бренды</div>
+<div class="brands" id="brands"></div>
+</div>
+</div>
+</div>
 
-    <!-- Login Section -->
-    <section class="payments-section" id="login-section">
-        <div class="container">
-            <div class="login-card">
-                <h2>Вход в личный кабинет</h2>
-                <form id="login-form">
-                    <div class="form-group">
-                        <label for="phone">Телефон</label>
-                        <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="code">Код договора</label>
-                        <input type="text" id="code" placeholder="YN-XXXX-XXXX" required>
-                    </div>
-                    <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
-                        <input type="checkbox" id="remember-me" style="width: auto;">
-                        <label for="remember-me" style="margin-bottom: 0; cursor: pointer;">Запомнить меня</label>
-                    </div>
-                    <button type="submit" class="btn-login">Войти</button>
-                    <div class="error-message" id="error-message">
-                        Проверьте данные или напишите нам в WhatsApp
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
+<main class="container">
 
-    <!-- Cabinet Section -->
-    <section class="payments-section" id="cabinet-section">
-        <div class="container">
-            <div class="cabinet-container" id="cabinet">
-                <div class="cabinet-header">
-                    <h2 id="client-name"></h2>
-                    <div class="cabinet-item" id="client-item"></div>
-                    <div class="cabinet-total" id="client-total"></div>
-                </div>
+<div id="login">
+<div class="hero">
+<h1>📱 Мои платежи</h1>
+<p>Вход в личный кабинет — телефон и код договора</p>
+</div>
+<div class="card" style="max-width:460px;margin:0 auto 16px">
+<div id="err" class="err"></div>
+<div id="lock" class="note hide"></div>
+<label>Телефон</label>
+<div class="inp"><input type="tel" id="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel"></div>
+<label>Код договора</label>
+<div class="inp">
+<input type="password" id="code" placeholder="YN-XXXX-XXXX" autocomplete="off">
+<span class="eye" onmousedown="eye(1)" onmouseup="eye(0)" onmouseleave="eye(0)">👁️</span>
+</div>
+<label class="remember"><input type="checkbox" id="remember"> Запомнить меня</label>
+<button class="btn btn-g" onclick="enter()">Войти</button>
+<div class="foot">Не нашли договор? <a href="#" onclick="wa('Здравствуйте! Не могу войти в «Мои платежи», помогите пожалуйста.');return false;" style="color:var(--a);font-weight:700">Напишите нам в WhatsApp</a></div>
+</div>
+<div class="soon">
+<div class="ic">🎁</div>
+<h3>Реферальная программа — скоро</h3>
+<p>Приглашайте друзей и получайте бонусы за их первую оплату. Мы доделываем правила и защиту начислений — запустим чуть позже.</p>
+<button class="btn btn-o" disabled>Скоро</button>
+</div>
+</div>
 
-                <div class="progress-section">
-                    <div class="progress-title">Прогресс оплаты</div>
-                    <div class="progress-bar-container">
-                        <div class="progress-bar" id="progress-bar"></div>
-                    </div>
-                    <div class="progress-text" id="progress-text"></div>
-                </div>
+<div id="dash" class="hide">
+<div class="hero">
+<h1 id="hName">Мои платежи</h1>
+<p id="hItem">—</p>
+</div>
 
-                <div class="info-grid">
-                    <div class="info-card">
-                        <div class="info-card-label">Остаток</div>
-                        <div class="info-card-value" id="remaining"></div>
-                    </div>
-                    <div class="info-card">
-                        <div class="info-card-label">Ближайший платёж</div>
-                        <div class="info-card-value" id="next-payment"></div>
-                    </div>
-                </div>
+<div class="grid">
+<div class="stat gold"><div class="k">Остаток</div><div class="v" id="sDebt">—</div><div class="s" id="sDebtSub">—</div></div>
+<div class="stat"><div class="k">Ближайший платёж</div><div class="v" id="sNext">—</div><div class="s" id="sNextSub">—</div></div>
+<div class="stat ok"><div class="k">Бонус за пунктуальность</div><div class="v" id="sBonus">—</div><div class="s">0.8% за платёж в срок</div></div>
+<div class="stat"><div class="k">Платежей вовремя подряд</div><div class="v" id="sStreak">—</div><div class="s">без просрочек</div></div>
+<div class="stat gold"><div class="k">На мобильный</div><div class="v" id="sMobile">—</div><div class="s">бонус к выплате</div></div>
+</div>
 
-                <div class="bonus-section">
-                    <div class="bonus-title">Бонус за пунктуальность</div>
-                    <div class="bonus-stats">
-                        <div class="bonus-stat">
-                            <div class="bonus-stat-label">Платежей вовремя подряд</div>
-                            <div class="bonus-stat-value" id="on-time-streak"></div>
-                        </div>
-                        <div class="bonus-stat">
-                            <div class="bonus-stat-label">На мобильный</div>
-                            <div class="bonus-stat-value gold" id="bonus-mobile"></div>
-                        </div>
-                    </div>
-                </div>
+<div class="card">
+<h2>Прогресс оплаты</h2>
+<div class="bar"><div id="bar" style="width:0%"></div></div>
+<div class="bar-l"><span id="barPaid">—</span><span id="barPct">0%</span></div>
+<div id="nextBox" class="note" style="margin-top:14px"></div>
+<div class="row">
+<button class="btn btn-w" onclick="paidNotify()">✅ Я оплатил</button>
+<button class="btn btn-o" onclick="window.print()">🖨 Сохранить график</button>
+<button class="btn btn-o" onclick="logout()">Выйти</button>
+</div>
+</div>
 
-                <div class="whatsapp-container">
-                    <a href="#" class="btn-whatsapp" id="btn-whatsapp">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                        </svg>
-                        Я оплатил
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="soon">
+<div class="ic">🎁</div>
+<h3>Реферальная программа — скоро</h3>
+<p>Скоро здесь появится ваш код приглашения и бонусы за друзей. Сейчас программа на паузе — начисления по ней не идут.</p>
+<button class="btn btn-o" disabled>Скоро</button>
+</div>
 
-    <script>
-        // Mobile menu toggle
-        function toggleMenu() {
-            const nav = document.getElementById('nav-menu');
-            nav.classList.toggle('active');
-        }
+<div class="card">
+<h2>График платежей</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Срок</th><th>Сумма</th><th>Статус</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
 
-        // Catalog toggle
-        function toggleCatalog() {
-            const dropdown = document.getElementById('catalog-dropdown');
-            const overlay = document.getElementById('catalog-overlay');
-            dropdown.classList.toggle('active');
-            overlay.classList.toggle('active');
-        }
+<div class="foot">YuNur · исламская рассрочка без риба<br><b>Мы никогда не просим переводить на другие реквизиты.</b> Если вам написали «сменился номер для оплаты» — это мошенники, позвоните нам.</div>
+</div>
 
-        function closeCatalog() {
-            document.getElementById('catalog-dropdown').classList.remove('active');
-            document.getElementById('catalog-overlay').classList.remove('active');
-        }
+</main>
 
-        // SHA-256 hash using Web Crypto API
-        async function sha256(message) {
-            const msgBuffer = new TextEncoder().encode(message);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-        }
+<footer><div class="container">© YuNur · <a href="articles.html">Статьи о бизнесе</a> · <a href="rates.html">Курсы и золото</a></div></footer>
 
-        // Format phone number: keep only digits, replace leading 8 with 7
-        function formatPhone(phone) {
-            let digits = phone.replace(/\D/g, '');
-            if (digits.startsWith('8')) {
-                digits = '7' + digits.slice(1);
-            }
-            return digits;
-        }
+<script>
+const WA='79991234567';
+const ITER=200000;
+let mode='unknown', items=null, plain=null, view=null;
 
-        // Normalize code: uppercase, no spaces
-        function normalizeCode(code) {
-            return code.toUpperCase().replace(/\s/g, '');
-        }
+/* ---------- каталог (как на сайте) ---------- */
+const CATALOG={
+phones:{name:'📱 Smartphones',brands:['Apple','Samsung','Xiaomi','Huawei']},
+laptops:{name:'💻 Laptops',brands:['Apple','Samsung','Xiaomi','Huawei']},
+electronics:{name:'🔌 Electronics',brands:['Apple','Samsung','Xiaomi','Huawei']}
+};
+let cat='phones';
+function renderCat(){
+document.getElementById('cats').innerHTML=Object.keys(CATALOG).map(k=>'<div class="cat-c'+(k===cat?' on':'')+'" onclick="pickCat(\''+k+'\')">'+CATALOG[k].name+'</div>').join('');
+document.getElementById('brands').innerHTML=CATALOG[cat].brands.map(b=>'<a class="brand" href="brand.html?b='+b.toLowerCase()+'">'+b+'</a>').join('');
+}
+function pickCat(k){cat=k;renderCat();}
+function toggleCat(force){
+const c=document.getElementById('cat'),o=document.getElementById('ov');
+const on=typeof force==='boolean'?force:!c.classList.contains('on');
+c.classList.toggle('on',on);o.classList.toggle('on',on);
+if(on)renderCat();
+}
 
-        // Load clients data and find by hash
-        async function findClient(hash) {
-            try {
-                const response = await fetch('data/clients.json');
-                const clients = await response.json();
-                return clients.find(c => c.hash === hash) || null;
-            } catch (e) {
-                console.error('Error loading clients:', e);
-                return null;
-            }
-        }
+/* ---------- утилиты ---------- */
+function eye(on){document.getElementById('code').type=on?'text':'password';}
+function fmt(n){return (Math.round(n)||0).toLocaleString('ru-RU')+' ₽';}
+function fdate(iso){return iso?new Date(iso).toLocaleDateString('ru-RU'):'—';}
+function d0(x){const d=new Date(x);d.setHours(0,0,0,0);return d;}
+function isFuture(iso){return iso?d0(iso)>d0(new Date()):false;}
+function norm(p){return String(p||'').replace(/\D/g,'').replace(/^8/,'7');}
+function err(t){const e=document.getElementById('err');e.textContent=t;e.style.display='block';}
+function hex(b){return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+function unb64(s){return Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0));}
+function wa(text){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank');}
 
-        // Calculate on-time streak
-        function calculateOnTimeStreak(schedule) {
-            let streak = 0;
-            for (const payment of schedule) {
-                if (payment.paid) {
-                    streak++;
-                } else {
-                    break;
-                }
-            }
-            return streak;
-        }
+/* ---------- загрузка данных: шифр (новый) или обычный файл (текущий) ---------- */
+async function loadData(){
+if(mode!=='unknown')return;
+try{
+const r=await fetch('data/public.json?t='+Date.now());
+if(r.ok){
+const j=await r.json();
+const arr=Array.isArray(j)?j:(j&&Array.isArray(j.items)?j.items:[]);
+if(arr.length){items=arr;mode='enc';return;}
+}
+}catch(e){}
+try{
+const r2=await fetch('data/clients.json?t='+Date.now());
+if(r2.ok){plain=await r2.json();mode='plain';return;}
+}catch(e){}
+mode='none';
+}
 
-        // Login form handler
-        document.getElementById('login-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
+/* ---------- шифрование (для нового формата) ---------- */
+async function key(pass,salt){
+const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+function parts(blob){const b=unb64(blob);if(b.length<29)throw new Error('blob');return {salt:b.slice(0,16),iv:b.slice(16,28),ct:b.slice(28)};}
+function dec(k,p){return crypto.subtle.decrypt({name:'AES-GCM',iv:p.iv},k,p.ct);}
 
-            const phone = formatPhone(document.getElementById('phone').value);
-            const code = normalizeCode(document.getElementById('code').value.trim());
-            const rememberMe = document.getElementById('remember-me').checked;
-            const errorMessage = document.getElementById('error-message');
+/* ---------- защита от перебора ---------- */
+function lockLeft(){const t=Number(localStorage.getItem('yn_pay_lock')||0);return t>Date.now()?Math.ceil((t-Date.now())/1000):0;}
+function fail(){const n=Number(localStorage.getItem('yn_pay_fails')||0)+1;localStorage.setItem('yn_pay_fails',String(n));if(n>=5){localStorage.setItem('yn_pay_lock',String(Date.now()+60000));localStorage.setItem('yn_pay_fails','0');}}
+function tick(){const s=lockLeft(),el=document.getElementById('lock');if(s>0){el.classList.remove('hide');el.textContent='Слишком много попыток. Подождите '+s+' сек.';}else el.classList.add('hide');}
+setInterval(tick,1000);
 
-            // Generate hash
-            const hash = await sha256(phone + code);
+/* ---------- вход ---------- */
+async function enter(){
+document.getElementById('err').style.display='none';
+if(lockLeft()>0){err('Подождите немного перед новой попыткой.');return;}
+const p=norm(document.getElementById('phone').value);
+const c=document.getElementById('code').value.trim().toUpperCase().replace(/\s/g,'');
+if(!p||!c){err('Введите телефон и код договора.');return;}
+await loadData();
+if(mode==='none'){err('Данные временно недоступны. Напишите нам в WhatsApp — пришлём график.');return;}
+const h=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p+c)));
+try{
+if(mode==='enc'){
+const rec=items.find(x=>x&&x.h===h);
+if(!rec){fail();err('Договор не найден. Проверьте телефон и код.');return;}
+const w=parts(rec.w), kc=await key(p+c,w.salt);
+const secret=new Uint8Array(await dec(kc,w));
+const b=parts(rec.b), kv=await key(hex(secret),b.salt);
+view=JSON.parse(new TextDecoder().decode(await dec(kv,b)));
+}else{
+const rec=(plain||[]).find(x=>x&&x.hash===h);
+if(!rec){fail();err('Договор не найден. Проверьте телефон и код.');return;}
+view=rec;
+}
+localStorage.setItem('yn_pay_fails','0');
+if(document.getElementById('remember').checked){localStorage.setItem('yn_pay_phone',p);localStorage.setItem('yn_pay_code',c);}
+else{localStorage.removeItem('yn_pay_phone');localStorage.removeItem('yn_pay_code');}
+render();
+}catch(e){fail();err('Не удалось открыть договор. Проверьте код.');}
+}
 
-            // Find client
-            const client = await findClient(hash);
+/* ---------- отрисовка ---------- */
+function render(){
+document.getElementById('login').classList.add('hide');
+document.getElementById('dash').classList.remove('hide');
+document.getElementById('hName').textContent=view.name||'Мои платежи';
+document.getElementById('hItem').textContent=view.item||'';
+const sch=Array.isArray(view.schedule)?view.schedule:[];
+const total=Number(view.total)||0;
+const paid=sch.reduce((s,p)=>s+(Number(p.paidSum)||0),0);
+const debt=Math.max(0,total-paid);
+const pct=total?Math.min(100,Math.round(paid/total*100)):0;
+document.getElementById('sDebt').textContent=fmt(debt);
+document.getElementById('sDebtSub').textContent='из '+fmt(total);
+document.getElementById('sBonus').textContent=fmt(view.bonus||0);
+document.getElementById('sMobile').textContent='≈ '+fmt(view.bonus||0);
+document.getElementById('bar').style.width=pct+'%';
+document.getElementById('barPaid').textContent='Оплачено '+fmt(paid);
+document.getElementById('barPct').textContent=pct+'%';
 
-            if (client) {
-                // Save to localStorage if rememberMe is checked
-                if (rememberMe) {
-                    localStorage.setItem('yunnur_loginHash', hash);
-                    localStorage.setItem('yunnur_rememberMe', 'true');
-                    localStorage.setItem('yunnur_phone', phone);
-                    localStorage.setItem('yunnur_code', code);
-                }
+let streak=0;
+sch.forEach(function(p){
+const sum=Number(p.sum)||0, ps=Number(p.paidSum)||0;
+if(ps>=sum&&sum>0){ if(p.bonusGiven) streak++; else streak=0; }
+});
+document.getElementById('sStreak').textContent=streak;
 
-                // Show cabinet
-                showCabinet(client, code);
-                document.getElementById('login-section').style.display = 'none';
-                document.getElementById('cabinet-section').style.display = 'block';
-                errorMessage.classList.remove('show');
-            } else {
-                errorMessage.classList.add('show');
-            }
-        });
+const today=d0(new Date());
+let next=null;
+const tb=document.getElementById('tb');tb.innerHTML='';
+if(!sch.length){tb.innerHTML='<tr><td colspan="3" style="text-align:center;color:#6b7f73;padding:18px">График пока не сформирован</td></tr>';}
+sch.forEach(function(p){
+const sum=Number(p.sum)||0, ps=Number(p.paidSum)||0;
+const dl=d0(p.date);dl.setDate(dl.getDate()+3);
+let cls='',st='',rowCls='';
+if(ps>=sum&&sum>0){
+cls='s-ok';rowCls='done';
+st='✓ Оплачен '+fmt(ps);
+if(p.paidAt&&!isFuture(p.paidAt))st+='<span class="chip g">'+fdate(p.paidAt)+'</span>';
+}
+else if(ps>0){cls='s-part';st='◐ Частично '+fmt(ps)+' из '+fmt(sum);if(!next)next={date:p.date,need:sum-ps};}
+else if(today>dl){cls='s-late';rowCls='late';st='✕ Просрочен';if(!next)next={date:p.date,need:sum,late:true};}
+else{cls='s-wait';st='○ Ожидает';if(!next)next={date:p.date,need:sum};}
+const isNext=next&&next.date===p.date&&rowCls!=='done';
+if(isNext)rowCls='next';
+const tr=document.createElement('tr');
+tr.className=rowCls;
+tr.innerHTML='<td>'+fdate(p.date)+(isNext?'<span class="chip">ближайший</span>':'')+'</td><td>'+fmt(sum)+'</td><td class="'+cls+'">'+st+'</td>';
+tb.appendChild(tr);
+});
+if(next){document.getElementById('sNext').textContent=fmt(next.need);document.getElementById('sNextSub').textContent='срок '+fdate(next.date);}
+else{document.getElementById('sNext').textContent='—';document.getElementById('sNextSub').textContent='всё оплачено';}
+const nb=document.getElementById('nextBox');
+if(debt<=0&&sch.length){nb.innerHTML='🎉 Договор полностью оплачен. Спасибо, что вы с нами!';}
+else if(next){nb.innerHTML=(next.late?'⚠️ Есть просрочка. ':'📅 Ближайший платёж: ')+'<b>'+fmt(next.need)+'</b> — срок '+fdate(next.date)+'. Остаток по договору: '+fmt(debt)+'.';}
+else{nb.textContent='График загружен.';}
+window.__next=next;window.__debt=debt;
+}
 
-        // Check localStorage on page load
-        document.addEventListener('DOMContentLoaded', async function() {
-            const savedHash = localStorage.getItem('yunnur_loginHash');
-            const rememberMe = localStorage.getItem('yunnur_rememberMe') === 'true';
-            const savedPhone = localStorage.getItem('yunnur_phone');
-            const savedCode = localStorage.getItem('yunnur_code');
+function paidNotify(){
+let t='Здравствуйте! Я оплатил по рассрочке YuNur';
+if(view&&view.name)t+=' ('+view.name+')';
+if(view&&view.item)t+=' — '+view.item;
+if(window.__next)t+='. Платёж '+fmt(window.__next.need)+', срок '+fdate(window.__next.date);
+t+='. Прикладываю чек, подтвердите пожалуйста.';
+wa(t);
+}
+function logout(){
+localStorage.removeItem('yn_pay_phone');localStorage.removeItem('yn_pay_code');
+view=null;
+document.getElementById('dash').classList.add('hide');
+document.getElementById('login').classList.remove('hide');
+document.getElementById('code').value='';
+}
 
-            if (savedHash && rememberMe && savedPhone && savedCode) {
-                const client = await findClient(savedHash);
-                if (client) {
-                    document.getElementById('phone').value = '+' + savedPhone;
-                    document.getElementById('code').value = savedCode;
-                    document.getElementById('remember-me').checked = true;
-
-                    // Auto-login
-                    showCabinet(client, savedCode);
-                    document.getElementById('login-section').style.display = 'none';
-                    document.getElementById('cabinet-section').style.display = 'block';
-                } else {
-                    localStorage.removeItem('yunnur_loginHash');
-                    localStorage.removeItem('yunnur_rememberMe');
-                    localStorage.removeItem('yunnur_phone');
-                    localStorage.removeItem('yunnur_code');
-                }
-            }
-        });
-
-        // Clear localStorage when leaving page if rememberMe is not checked
-        window.addEventListener('beforeunload', function() {
-            const rememberMe = document.getElementById('remember-me');
-            if (rememberMe && !rememberMe.checked) {
-                localStorage.removeItem('yunnur_loginHash');
-                localStorage.removeItem('yunnur_rememberMe');
-                localStorage.removeItem('yunnur_phone');
-                localStorage.removeItem('yunnur_code');
-            }
-        });
-        // Show cabinet with client data
-        function showCabinet(client, contractCode) {
-            // Activate cabinet container
-            document.getElementById('cabinet').classList.add('active');
-            
-            // Header info
-            document.getElementById('client-name').textContent = client.name;
-            document.getElementById('client-item').textContent = client.item;
-            document.getElementById('client-total').textContent = `Общая сумма: ${client.total.toLocaleString()} ₽`;
-            
-            // Calculate progress with paidSum support
-            const paidSum = client.schedule
-                .filter(p => p.paid)
-                .reduce((sum, p) => sum + (p.paidSum || p.sum), 0);
-            const progressPercent = Math.round((paidSum / client.total) * 100);
-            
-            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
-            document.getElementById('progress-text').textContent = `Оплачено ${progressPercent}%`;
-            
-            // Remaining
-            const remaining = client.total - paidSum;
-            document.getElementById('remaining').textContent = `${remaining.toLocaleString()} ₽`;
-            
-            // Next payment
-            const nextPayment = client.schedule.find(p => !p.paid);
-            if (nextPayment) {
-                const date = new Date(nextPayment.date).toLocaleDateString('ru-RU', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                });
-                document.getElementById('next-payment').textContent = `${date} — ${nextPayment.sum.toLocaleString()} ₽`;
-            } else {
-                document.getElementById('next-payment').textContent = 'Все платежи оплачены';
-            }
-            
-            // Bonus stats
-            const onTimeStreak = calculateOnTimeStreak(client.schedule);
-            document.getElementById('on-time-streak').textContent = onTimeStreak;
-            document.getElementById('bonus-mobile').textContent = `≈ ${client.bonus} ₽`;
-            
-            // WhatsApp button
-            const name = client.name;
-            const lastPaidSum = client.schedule.filter(p => p.paid).pop()?.paidSum || client.schedule.filter(p => p.paid).pop()?.sum || 0;
-            const waText = encodeURIComponent(`Здравствуйте, я ${name}, оплатил ${lastPaidSum} по договору ${contractCode}`);
-            document.getElementById('btn-whatsapp').href = `https://wa.me/?text=${waText}`;
-            
-            // === Реферальный блок "Пригласи друга" ===
-            let refBlockHtml = '';
-            if (client.refCode) {
-                const waShareText = encodeURIComponent(`Беру рассрочку в YuNur — без банков и переплат. Скажи, что от меня, и получи приветный бонус: мой код ${client.refCode}`);
-                refBlockHtml = `
-                    <div style="margin-top:25px; padding:20px; background:#f8f9fa; border-radius:12px; border-left:4px solid #c9a227;">
-                        <h3 style="color:#1b5e20; margin-bottom:15px;">🎁 Пригласи друга</h3>
-                        <p style="margin-bottom:10px;">Ваш реферальный код:</p>
-                        <div style="font-size:28px; font-weight:700; color:#c9a227; letter-spacing:2px; margin-bottom:15px;">${client.refCode}</div>
-                        <button onclick="window.open('https://wa.me/?text=${waShareText}', '_blank')" 
-                            style="background:#25D366; color:white; border:none; padding:12px 24px; border-radius:8px; font-size:14px; font-weight:500; cursor:pointer; display:inline-flex; align-items:center; gap:8px;">
-                            📱 Поделиться в WhatsApp
-                        </button>
-                        <p style="margin-top:15px; font-size:13px; color:#666;">Друг назовёт ваш код при оформлении — вы получите +500 ₽ бонусом после его первого платежа.</p>
-                    </div>
-                `;
-            }
-            
-            // Блок о том, кто привёл
-            let referredByHtml = '';
-            if (client.refBy) {
-                referredByHtml = `
-                    <div style="margin-top:15px; padding:15px; background:#e8f5e9; border-radius:8px;">
-                        <p style="color:#1b5e20; font-size:14px;"><strong>✓</strong> Вы зарегистрированы по реферальному коду <strong>${client.refBy}</strong></p>
-                        ${client.refBonusGiven ? '<p style="color:#1b5e20; font-size:13px;">Реферальный бонус для спонсора: +500 ₽ (получен)</p>' : '<p style="color:#f57f17; font-size:13px;">Реферальный бонус для спонсора будет начислен после вашего первого платежа</p>'}
-                    </div>
-                `;
-            }
-            
-            // Вставляем реферальные блоки после bonus stats
-            const bonusContainer = document.getElementById('bonus-mobile').closest('div');
-            if (refBlockHtml || referredByHtml) {
-                const refContainer = document.createElement('div');
-                refContainer.innerHTML = referredByHtml + refBlockHtml;
-                bonusContainer.parentNode.insertBefore(refContainer, bonusContainer.nextSibling);
-            }
-        }
-    </script>
+window.addEventListener('DOMContentLoaded',async function(){
+renderCat();
+await loadData();
+const p=localStorage.getItem('yn_pay_phone'),c=localStorage.getItem('yn_pay_code');
+if(p&&c){document.getElementById('phone').value=p;document.getElementById('code').value=c;document.getElementById('remember').checked=true;if(mode!=='none')enter();}
+tick();
+});
+</script>
 </body>
 </html>
