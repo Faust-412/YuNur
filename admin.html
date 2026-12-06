@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YuNur Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#f4f7f4;color:#1a1a1a;font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 60px}
+@keyframes u{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lw{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#1b5e20,#12401a)}
+.lb{background:#fff;padding:36px;border-radius:16px;width:100%;max-width:380px;animation:u .4s ease both}
+.lb h1{color:#1b5e20;text-align:center;margin-bottom:22px;font-size:25px}
+.lb input{width:100%;padding:13px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;font-family:inherit;margin-bottom:14px}
+.btn{padding:12px 20px;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;width:100%;transition:.2s}
+.bg{background:#1b5e20;color:#fff}.bg:hover{background:#2e7d32}
+.bo{background:#fff;border:2px solid #1b5e20;color:#1b5e20}.bo:hover{background:#1b5e20;color:#fff}
+.bgold{background:linear-gradient(135deg,#d9b53a,#c9a227);color:#fff}
+.sm{padding:7px 12px;font-size:12px;width:auto;border-radius:8px}
+.err{display:none;color:#c62828;font-weight:600;text-align:center;margin-top:10px;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid #dce8dc;padding-bottom:9px;margin-bottom:20px;position:sticky;top:0;background:#f4f7f4;z-index:50}
+.tab{padding:10px 16px;border:none;background:none;font-size:14px;font-weight:700;color:#5c6f5c;border-radius:9px;cursor:pointer;font-family:inherit}
+.tab.on{background:#1b5e20;color:#fff}.tab.inv.on{background:#c9a227}
+.pane{display:none}.pane.on{display:block;animation:u .3s ease both}
+.fg{margin-bottom:15px}.fg label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:#333}
+.fg input,.fg select{width:100%;padding:11px;border:2px solid #e0e0e0;border-radius:9px;font-size:15px;font-family:inherit;background:#fff}
+.fg input:focus,.fg select:focus{outline:none;border-color:#c9a227}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.box{background:#fff;padding:20px;border-radius:13px;box-shadow:0 4px 16px rgba(20,50,20,.07);margin-bottom:16px}
+.box h3{color:#1b5e20;margin-bottom:12px;font-size:17px}
+table{width:100%;border-collapse:collapse}
+th{background:#1b5e20;color:#fff;font-size:12px;text-align:left;padding:10px}
+td{padding:10px;border-bottom:1px solid #e4ece4;font-size:14px}
+tbody tr:hover{background:#f2f8f2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.sc{background:#fff;border-radius:12px;padding:15px;box-shadow:0 4px 14px rgba(20,50,20,.07);border-top:4px solid #2e7d32}
+.sc.bad{border-top-color:#c62828}.sc.warn{border-top-color:#ef6c00}.sc.gold{border-top-color:#c9a227}
+.sc .k{font-size:11px;color:#7a8a7a;text-transform:uppercase;font-weight:700}
+.sc .v{font-size:23px;font-weight:800;color:#1b5e20;margin-top:5px}
+.sc.bad .v{color:#c62828}.sc.warn .v{color:#ef6c00}.sc.gold .v{color:#a8842a}
+.sc .s{font-size:12px;color:#8a998a}
+.hide{display:none!important}
+.tool{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.tool input,.tool select{padding:10px;border:2px solid #dce8dc;border-radius:9px;font-family:inherit;font-size:14px}
+.tool input{flex:1;min-width:180px}
+.chip{padding:7px 13px;border:2px solid #dce8dc;background:#fff;border-radius:18px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.on{background:#1b5e20;border-color:#1b5e20;color:#fff}
+.pill{display:inline-block;padding:3px 9px;border-radius:12px;font-size:12px;font-weight:800}
+.p-g{background:#e3f4e6;color:#2e7d32}.p-w{background:#fff0da;color:#ef6c00}.p-b{background:#ffe3e3;color:#c62828}.p-n{background:#eceff1;color:#78909c}
+.pf{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.av{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#d9b53a,#c9a227);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.nm{font-size:27px;font-weight:800;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.it{background:#f5f8f5;border-radius:9px;padding:11px 13px}
+.it .k{font-size:11px;color:#8a998a;text-transform:uppercase;font-weight:700}
+.it .v{font-size:16px;font-weight:700;color:#1b5e20;margin-top:3px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#14381a;color:#f4e08e;border:1px solid #c9a227;padding:11px 18px;border-radius:11px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:200;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.bad{background:#4a1414;color:#ffc9c9;border-color:#c62828}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row .btn{width:auto}
+.note{background:#fff8e1;border-left:4px solid #c9a227;padding:11px 13px;border-radius:9px;font-size:13px;color:#6b5518;margin-bottom:12px}
+.rec{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #eef4ee;flex-wrap:wrap;font-size:13px}
+@media(max-width:640px){.nm{font-size:22px}.sc .v{font-size:20px}.tab{padding:9px 11px;font-size:13px}}
+</style></head><body>
+
+<div id="login" class="lw"><div class="lb"><h1>🔐 YuNur Admin</h1>
+<input type="password" id="master" placeholder="Мастер-код" onkeydown="if(event.key==='Enter')login()">
+<input type="text" id="who" placeholder="Кто работает (имя)">
+<button class="btn bg" onclick="login()">Войти</button><p id="lerr" class="err"></p>
+<p style="font-size:12px;color:#8a998a;text-align:center;margin-top:14px">Данные приходят со шлюза только после мастер-кода. Токена GitHub в браузере нет.</p></div></div>
+
+<div id="app" class="wrap hide">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+<b style="color:#1b5e20;font-size:18px">YuNur · панель</b>
+<span class="pill p-g" id="whoChip">—</span>
+</div>
+<div class="tabs">
+<button class="tab on" onclick="tab('ov')">🏠 Обзор</button>
+<button class="tab" onclick="tab('nc')">Новый клиент</button>
+<button class="tab" onclick="tab('col')">Сборы и платежи</button>
+<button class="tab inv" onclick="tab('inv')">Инвесторы</button>
+<button class="tab" onclick="tab('aud')">🛡 Аудит</button>
+<button class="tab" onclick="tab('set')">⚙️ Настройки</button>
+</div>
+
+<div id="ov" class="pane on">
+<div class="stats" id="ovStats"></div>
+<div class="box"><h3>🔔 Требуют внимания</h3><div id="ovAtt"></div></div>
+<div class="box"><h3>📍 Откуда приходят клиенты</h3><div style="overflow-x:auto"><table><thead><tr><th>Источник</th><th>Клиентов</th><th>Договоров на</th><th>Оплачено</th></tr></thead><tbody id="ovSrc"></tbody></table></div></div>
+</div>
+
+<div id="nc" class="pane"><div class="box"><h3>Новый договор</h3>
+<div class="fg"><label>Режим</label><div class="row"><button class="btn bg sm" id="mBase" onclick="setMode('base')">База</button><button class="btn bo sm" id="mMini" onclick="setMode('mini')">Мини (до 25 000 ₽ · 3.33%/мес)</button></div></div>
+<div class="fr">
+<div class="fg"><label>Телефон</label><input type="tel" id="ncPhone" placeholder="+7..."></div>
+<div class="fg"><label>Имя</label><input id="ncName"></div>
+<div class="fg"><label>Товар</label><input id="ncItem"></div>
+<div class="fg"><label>Доход</label><select id="ncIncome"></select></div>
+<div class="fg"><label>Откуда пришёл</label><input id="ncSource" list="srcList" placeholder="WhatsApp, друг, улица..."><datalist id="srcList"></datalist></div>
+</div>
+<div class="fr">
+<div class="fg"><label>Стоимость ₽</label><input type="number" id="ncCost" oninput="autoMode();prev()"></div>
+<div class="fg"><label>Взнос %</label><select id="ncDep" onchange="prev()"><option value="">Выбрать</option><option>25</option><option>40</option><option>50</option></select></div>
+<div class="fg"><label>Срок мес</label><select id="ncTerm" onchange="prev()"></select></div>
+<div class="fg"><label>Дата старта</label><input type="date" id="ncStart"></div>
+</div>
+<div id="ncPrev" class="note hide"></div>
+<button class="btn bg" onclick="createClient()">Создать договор</button>
+<div id="ncRes" class="box hide" style="margin-top:16px;background:#e8f5e9"><h3>✅ Создан</h3><p id="ncWa" style="margin-bottom:10px;font-size:14px"></p><button class="btn bgold sm" onclick="copyWa()">Копировать текст клиенту</button></div>
+</div></div>
+
+<div id="col" class="pane">
+<div id="colList"><div class="box"><h3>Сборы</h3><div id="colSum" class="note"></div>
+<div class="tool">
+<input id="cq" placeholder="🔍 Имя, хвост, товар, источник" oninput="renderCol()">
+<select id="csrc" onchange="renderCol()"><option value="">Все источники</option></select>
+<select id="csort" onchange="renderCol()"><option value="u">По срочности</option><option value="r">По рейтингу</option><option value="d">По остатку</option><option value="n">По имени</option></select>
+</div>
+<div class="tool" id="chips"></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Клиент</th><th>Хвост</th><th>Источник</th><th>Рейтинг</th><th>Статус</th><th>Остаток</th><th>Ближайший</th></tr></thead><tbody id="colBody"></tbody></table></div>
+</div></div>
+<div id="prof" class="hide">
+<button class="btn bo sm" onclick="closeProf()" style="margin-bottom:12px">← Назад</button>
+<div class="box">
+<div class="pf"><div class="av" id="pAv">?</div><div style="flex:1"><div class="nm" id="pName">—</div><div id="pSub" style="color:#666;font-size:14px"></div></div><div id="pRate"></div></div>
+<div class="row" style="margin-bottom:12px">
+<button class="btn bo sm" onclick="editToggle()">✏️ Редактировать</button>
+<button class="btn bo sm" onclick="remind()">📋 Напоминание</button>
+<button class="btn bo sm" onclick="statement()">📄 Выписка клиенту</button>
+<button class="btn bo sm" onclick="refund()">↩︎ Вернуть переплату</button>
+</div>
+<div id="pEdit" class="hide" style="background:#fffde7;border:1px solid #fbc02d;border-radius:10px;padding:14px;margin-bottom:12px">
+<div class="fr"><div class="fg"><label>Имя</label><input id="eName"></div><div class="fg"><label>Товар</label><input id="eItem"></div><div class="fg"><label>Доход</label><select id="eIncome"></select></div><div class="fg"><label>Хвост</label><input id="eTail" maxlength="3"></div><div class="fg"><label>Источник</label><input id="eSource" list="srcList"></div></div>
+<button class="btn bg sm" onclick="saveEdit()">💾 Сохранить</button></div>
+<div class="grid" id="pGrid"></div>
+<h3>Принять платёж</h3>
+<div class="fr" style="align-items:end">
+<div class="fg"><label>Сумма ₽</label><input type="number" id="rAmt"></div>
+<div class="fg"><label>Дата отправки</label><input type="date" id="rDate"></div>
+<div class="fg"><label>№ перевода</label><input id="rTxn"></div>
+<div class="fg"><button class="btn bg" onclick="addReceipt()">✅ Принять</button></div>
+</div>
+<h3 style="margin-top:16px">График</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Срок</th><th>Сумма</th><th>Статус</th></tr></thead><tbody id="pSch"></tbody></table></div>
+<h3 style="margin-top:16px">Чеки</h3><div id="pRec"></div>
+</div></div>
+</div>
+
+<div id="inv" class="pane">
+<div id="ivList">
+<div class="box"><h3>Добавить инвестора</h3>
+<div class="fr">
+<div class="fg"><label>Имя</label><input id="ivName"></div>
+<div class="fg"><label>Хвост телефона</label><input id="ivTail" maxlength="3"></div>
+<div class="fg"><label>Сумма ₽</label><input type="number" id="ivSum" oninput="tierHint()"></div>
+<div class="fg"><label>Tier</label><select id="ivTier"><option value="base">База 1–5 млн</option><option value="mini">Мини 500 тыс–1 млн</option></select></div>
+<div class="fg"><label>Срок мес</label><input type="number" id="ivTerm" value="24"></div>
+</div><button class="btn bg" onclick="addInvestor()">Добавить</button></div>
+<div class="box"><h3>Инвесторы</h3><div id="ivSum" class="note"></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Код / Имя</th><th>Tier</th><th>На счёте</th><th>В обороте</th><th>Возвращено</th><th>Доход</th></tr></thead><tbody id="ivBody"></tbody></table></div></div>
+</div>
+<div id="ivCard" class="hide">
+<button class="btn bo sm" onclick="closeInv()" style="margin-bottom:12px">← Назад</button>
+<div class="box"><h3 id="ivName2">—</h3><div class="grid" id="ivGrid"></div>
+<div class="row" style="margin-bottom:14px"><button class="btn bg sm" onclick="show('tu')">+ Пополнить</button><button class="btn bgold sm" onclick="show('dl')">Взять на товар</button></div>
+<div id="tu" class="hide" style="background:#f5f8f5;padding:14px;border-radius:10px;margin-bottom:12px">
+<div class="fr"><div class="fg"><label>Сумма ₽</label><input type="number" id="tuAmt"></div><div class="fg"><button class="btn bg" onclick="topUp()">Пополнить</button></div></div></div>
+<div id="dl" class="hide" style="background:#f5f8f5;padding:14px;border-radius:10px;margin-bottom:12px">
+<div class="fr">
+<div class="fg"><label>Клиент</label><select id="dlClient"></select></div>
+<div class="fg"><label>Товар</label><input id="dlName"></div>
+<div class="fg"><label>Сумма ₽</label><input type="number" id="dlAmt" oninput="dlPrev()"></div>
+<div class="fg"><label>Режим</label><select id="dlMode" onchange="dlTerms();dlPrev()"><option value="base">База</option><option value="mini">Мини</option></select></div>
+<div class="fg"><label>Взнос %</label><select id="dlDep" onchange="dlPrev()"><option value="">Выбрать</option><option>25</option><option>40</option><option>50</option></select></div>
+<div class="fg"><label>Срок</label><select id="dlTerm" onchange="dlPrev()"></select></div>
+</div><div id="dlPrevBox" class="note"></div><button class="btn bgold" onclick="takeDeal()">Взять на товар</button></div>
+<h3>Операции</h3><div style="overflow-x:auto"><table><thead><tr><th>Дата</th><th>Тип</th><th>Название</th><th>Сумма</th></tr></thead><tbody id="ivTx"></tbody></table></div>
+</div></div>
+</div>
+
+<div id="aud" class="pane">
+<div class="box"><h3>🔍 Проверка базы</h3><button class="btn bg sm" onclick="check()">Запустить</button><div id="chk" style="margin-top:12px"></div></div>
+<div class="box"><h3>📜 Журнал действий</h3><div class="tool"><input id="aq" placeholder="🔍 поиск" oninput="renderAud()"></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Когда</th><th>Кто</th><th>Действие</th><th>Объект</th><th>Детали</th><th>Сумма</th></tr></thead><tbody id="audBody"></tbody></table></div></div>
+</div>
+
+<div id="set" class="pane">
+<div class="box"><h3>Резервная копия</h3><button class="btn bo sm" onclick="backup()">⬇ Скачать базу (json)</button></div>
+<div class="box"><h3>WhatsApp</h3><div class="fg"><label>Номер для ссылок</label><input id="waNum"></div><button class="btn bg sm" onclick="saveWa()">Сохранить</button></div>
+<div class="box"><h3>Сессия</h3><p style="font-size:13px;color:#666;margin-bottom:10px">Сессия живёт 12 часов. Мастер-код и токен GitHub хранятся только на шлюзе.</p><button class="btn bo sm" onclick="out()">Выйти</button></div>
+</div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const API='https://shiny-mode-a002.faust-412.workers.dev';
+const INCOME=['Работа','Самозанятый','ИП','Пенсия','Детские пособия','Стипендия','Арендный доход','Иное'];
+const BASE={25:39,40:29,50:24},MINI=.0333;
+let T=sessionStorage.getItem('yn_t')||'',DB={clients:[],investors:[],audit:[]},mode='base',cur=null,curInv=null,filt='all';
+function WA(){return localStorage.getItem('yn_wa')||'79991234567';}
+function actor(){return localStorage.getItem('yn_who')||'admin';}
+function f(n){return (Math.round(n)||0).toLocaleString('ru-RU');}
+function fd(s){return s?new Date(s).toLocaleDateString('ru-RU'):'—';}
+function td(){return new Date().toISOString().slice(0,10);}
+function d0(x){const d=new Date(x);d.setHours(0,0,0,0);return d;}
+function dl(s){const d=d0(s);d.setDate(d.getDate()+3);return d;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function toast(m,bad){const t=document.getElementById('toast');t.textContent=m;t.className='toast on'+(bad?' bad':'');clearTimeout(window.__t);window.__t=setTimeout(()=>t.className='toast',3500);}
+async function api(p,b,m){
+const r=await fetch(API+p,{method:m||(b?'POST':'GET'),headers:Object.assign({'Content-Type':'application/json'},T?{Authorization:'Bearer '+T}:{}),body:b?JSON.stringify(b):undefined});
+let j;try{j=await r.json();}catch(e){throw new Error('Шлюз не отвечает. Проверь, что код задеплоен.');}
+if(r.status===401){out();throw new Error('Сессия истекла, войди снова');}
+if(!j.ok)throw new Error(j.error||'Ошибка');
+return j;
+}
+async function login(){
+const el=document.getElementById('lerr');el.style.display='none';
+try{
+const j=await api('/api/admin/login',{master:document.getElementById('master').value});
+T=j.token;sessionStorage.setItem('yn_t',T);
+const w=document.getElementById('who').value.trim();if(w)localStorage.setItem('yn_who',w);
+document.getElementById('login').classList.add('hide');document.getElementById('app').classList.remove('hide');
+document.getElementById('whoChip').textContent='👤 '+actor();
+await load();tab('ov');
+}catch(e){el.textContent=e.message;el.style.display='block';}
+}
+function out(){sessionStorage.removeItem('yn_t');T='';location.reload();}
+async function load(){DB=await api('/api/admin/data');fillSrc();}
+function tab(id){
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+const map={ov:0,nc:1,col:2,inv:3,aud:4,set:5};
+document.querySelectorAll('.tab')[map[id]].classList.add('on');
+document.getElementById(id).classList.add('on');
+if(id==='ov')renderOv();if(id==='col')renderCol();if(id==='inv')renderInv();if(id==='aud')renderAud();
+if(id==='nc'){fillIncome(document.getElementById('ncIncome'));setMode(mode);document.getElementById('ncStart').value=td();}
+if(id==='set')document.getElementById('waNum').value=WA();
+}
+function fillIncome(s,v){s.innerHTML='<option value="">Выбрать</option>'+INCOME.map(o=>'<option'+(o===v?' selected':'')+'>'+o+'</option>').join('');}
+function fillSrc(){
+const set={};DB.clients.forEach(c=>{const s=(c.source||'').trim();if(s)set[s]=(set[s]||0)+1;});
+document.getElementById('srcList').innerHTML=Object.keys(set).map(s=>'<option value="'+esc(s)+'">').join('');
+const sel=document.getElementById('csrc'),c=sel.value;
+sel.innerHTML='<option value="">Все источники</option>'+Object.keys(set).map(s=>'<option value="'+esc(s)+'">'+esc(s)+' ('+set[s]+')</option>').join('');
+sel.value=c;
+}
+function rate(c){
+const t=d0(new Date());let miss=0,late=0,part=0,paid=0;
+(c.schedule||[]).forEach(p=>{const s=p.sum||0,v=p.paidSum||0,o=t>dl(p.date);if(v>0)paid++;
+if(v>=s&&s>0){if(!p.bonusGiven)late++;}else if(v>0){o?miss++:part++;}else if(o)miss++;});
+if(!paid&&!miss&&!late&&!part)return{score:75,isNew:true,label:'Новый',cls:'p-n',miss:0};
+const sc=Math.max(0,Math.min(100,100-miss*12-late*5-part*3));
+return{score:sc,isNew:false,label:sc>=85?'Отличный':sc>=70?'Хороший':'Плохой',cls:sc>=85?'p-g':sc>=70?'p-w':'p-b',miss};
+}
+function status(c){
+const t=d0(new Date()),s=c.schedule||[];
+if(s.some(p=>(p.paidSum||0)<(p.sum||0)&&t>dl(p.date)))return'просрочен';
+if(s.length&&s.every(p=>(p.paidSum||0)>=(p.sum||0)))return'завершён';
+return'активен';
+}
+function nextDue(c){const t=d0(new Date());for(const p of c.schedule||[]){const n=(p.sum||0)-(p.paidSum||0);if(n>0)return{date:p.date,need:n,late:t>dl(p.date)};}return null;}
+function invMetrics(i){
+const dep=(i.transactions||[]).filter(t=>t.type==='deposit'||t.type==='topup').reduce((s,t)=>s+(+t.amount||0),0);
+const taken=(i.deals||[]).reduce((s,d)=>s+(+d.amount||0),0);
+const ret=(i.deals||[]).reduce((s,d)=>s+(+d.returned||0),0);
+const inc=(i.transactions||[]).filter(t=>t.type==='income').reduce((s,t)=>s+(+t.amount||0),0);
+const net=Math.max(0,taken-ret);
+return{dep,taken,ret,inc,net,onAcc:dep+inc-net};
+}
+function renderOv(){
+const t=d0(new Date()),we=new Date(t);we.setDate(we.getDate()+7);
+let ts=0,tc=0,ws=0,wc=0,os=0,oc=0,paid=0,tot=0,act=0,bad=0,wal=0;const att=[],src={};
+DB.clients.forEach(c=>{
+tot+=c.total||0;paid+=c.paidTotal||0;wal+=c.wallet||0;
+const st=status(c);if(st!=='завершён')act++;
+const r=rate(c);if(!r.isNew&&r.score<70&&st!=='завершён')bad++;
+const s=(c.source||'').trim()||'не указан';src[s]=src[s]||{n:0,sum:0,paid:0};src[s].n++;src[s].sum+=c.total||0;src[s].paid+=c.paidTotal||0;
+let co=0,cd=0,ct=0,cw=0,nd=null;
+(c.schedule||[]).forEach(p=>{const n=(p.sum||0)-(p.paidSum||0);if(n<=0)return;const pd=d0(p.date);
+if(p.date===td()){ts+=n;tc++;ct+=n;}
+if(pd>=t&&pd<=we){ws+=n;wc++;cw+=n;}
+if(t>dl(p.date)){const d=Math.floor((t-dl(p.date))/864e5);os+=n;oc++;co+=n;cd=Math.max(cd,d);}
+if(!nd)nd={date:p.date,need:n};});
+if(co)att.push({c,k:0,d:cd,s:co});else if(ct)att.push({c,k:1,d:0,s:ct});else if(cw&&nd)att.push({c,k:2,d:0,s:cw,date:nd.date});
+});
+let dep=0,net=0,inc=0;DB.investors.forEach(i=>{const m=invMetrics(i);dep+=m.dep;net+=m.net;inc+=m.inc;});
+document.getElementById('ovStats').innerHTML=[
+['warn','Сегодня к оплате',f(ts)+' ₽',tc+' плат.'],['gold','За 7 дней',f(ws)+' ₽',wc+' плат.'],
+['bad','Просрочено',f(os)+' ₽',oc+' плат.'],['','Активных',act,'всего '+DB.clients.length],
+['bad','Рейтинг < 70',bad,'плохих клиентов'],['','Собрано',f(paid)+' ₽',(tot?Math.round(paid/tot*100):0)+'% от '+f(tot)],
+['gold','Переплаты',f(wal)+' ₽','сверить с выпиской'],['gold','Капитал инвесторов',f(dep)+' ₽','в обороте '+f(net)+' · доход '+f(inc)]
+].map(x=>'<div class="sc '+x[0]+'"><div class="k">'+x[1]+'</div><div class="v">'+x[2]+'</div><div class="s">'+x[3]+'</div></div>').join('');
+att.sort((a,b)=>a.k-b.k||b.d-a.d);
+document.getElementById('ovAtt').innerHTML=att.length?att.slice(0,10).map(a=>'<div style="display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #eef4ee;flex-wrap:wrap"><b style="flex:1;min-width:120px">'+esc(a.c.name)+'</b><span class="pill '+(a.k===0?'p-b':a.k===1?'p-w':'p-n')+'">'+(a.k===0?'просрочка '+a.d+' дн.':a.k===1?'сегодня':fd(a.date))+'</span><b>'+f(a.s)+' ₽</b><button class="btn bo sm" onclick="openProf(\''+a.c.hash+'\')">Открыть</button></div>').join(''):'<p style="color:#8a998a">Все платежи в графике 🎉</p>';
+document.getElementById('ovSrc').innerHTML=Object.keys(src).sort((a,b)=>src[b].n-src[a].n).map(s=>'<tr><td><b>'+esc(s)+'</b></td><td>'+src[s].n+'</td><td>'+f(src[s].sum)+' ₽</td><td>'+f(src[s].paid)+' ₽</td></tr>').join('')||'<tr><td colspan="4">Пока пусто</td></tr>';
+}
+function setMode(m){
+mode=m;
+document.getElementById('mBase').className='btn '+(m==='base'?'bg':'bo')+' sm';
+document.getElementById('mMini').className='btn '+(m==='mini'?'bg':'bo')+' sm';
+document.getElementById('ncTerm').innerHTML='<option value="">Выбрать</option>'+(m==='mini'?[1,2,3,4]:[3,6,10]).map(x=>'<option>'+x+'</option>').join('');
+prev();
+}
+function autoMode(){const c=+document.getElementById('ncCost').value||0;if(c>0&&c<=25000&&mode!=='mini')setMode('mini');else if(c>25000&&mode!=='base')setMode('base');}
+function prev(){
+const c=+document.getElementById('ncCost').value||0,d=+document.getElementById('ncDep').value||0,t=+document.getElementById('ncTerm').value||0;
+const b=document.getElementById('ncPrev');
+if(!c||!d||!t){b.classList.add('hide');return;}
+const fin=c*(1-d/100),pct=mode==='mini'?MINI*100*t:BASE[d]+t,mk=fin*pct/100,tot=Math.round(fin+mk);
+b.classList.remove('hide');
+b.innerHTML='Взнос <b>'+f(c*d/100)+' ₽</b> · в рассрочку <b>'+f(fin)+' ₽</b> · наценка <b>'+f(mk)+' ₽ ('+pct.toFixed(2)+'%)</b> · договор <b>'+f(tot)+' ₽</b> · платёж <b>'+f(tot/t)+' ₽/мес</b>';
+}
+async function createClient(){
+try{
+const j=await api('/api/admin/create-client',{phone:document.getElementById('ncPhone').value,name:document.getElementById('ncName').value,item:document.getElementById('ncItem').value,
+income:document.getElementById('ncIncome').value,source:document.getElementById('ncSource').value,cost:+document.getElementById('ncCost').value,
+depositPercent:+document.getElementById('ncDep').value,term:+document.getElementById('ncTerm').value,startDate:document.getElementById('ncStart').value,mode,actor:actor()});
+window.__wa='Здравствуйте, '+j.client.name+'! Рассрочка YuNur оформлена. Код для входа в «Мои платежи»: '+j.code+'. Введите телефон и код на сайте. Реквизиты мы никогда не меняем в переписке.';
+document.getElementById('ncWa').textContent=window.__wa;
+document.getElementById('ncRes').classList.remove('hide');
+await load();toast('Договор создан и сохранён ✓');
+['ncPhone','ncName','ncItem','ncCost','ncSource'].forEach(i=>document.getElementById(i).value='');
+}catch(e){toast(e.message,1);}
+}
+function copyWa(){navigator.clipboard.writeText(window.__wa||'').then(()=>toast('Скопировано ✓'));}
+const FILTERS=[['all','Все'],['over','Просрочка'],['today','Сегодня'],['week','Неделя'],['new','Новые'],['bad','Рейтинг<70'],['done','Завершённые']];
+function renderCol(){
+document.getElementById('chips').innerHTML=FILTERS.map(x=>'<button class="chip'+(filt===x[0]?' on':'')+'" onclick="filt=\''+x[0]+'\';renderCol()">'+x[1]+'</button>').join('');
+const q=(document.getElementById('cq').value||'').toLowerCase(),src=document.getElementById('csrc').value,sort=document.getElementById('csort').value;
+const t=d0(new Date()),we=new Date(t);we.setDate(we.getDate()+7);
+let rows=DB.clients.map(c=>{const st=status(c),r=rate(c);let oc=0,od=0,tc=0,wc=0,os=0;
+(c.schedule||[]).forEach(p=>{const n=(p.sum||0)-(p.paidSum||0);if(n<=0)return;const pd=d0(p.date);
+if(t>dl(p.date)){oc++;os+=n;od=Math.max(od,Math.floor((t-dl(p.date))/864e5));}
+if(p.date===td())tc++;if(pd>=t&&pd<=we)wc++;});
+return{c,st,r,oc,od,tc,wc,os,nd:nextDue(c)};});
+let os=0,oc=0,ws=0;rows.forEach(x=>{os+=x.os;oc+=x.oc;ws+=x.wc;});
+document.getElementById('colSum').innerHTML='<b>Просрочено:</b> '+oc+' плат. на '+f(os)+' ₽ · <b>за 7 дней:</b> '+ws+' плат.';
+rows=rows.filter(x=>{
+if(filt==='all'&&x.st==='завершён')return false;
+if(filt==='over'&&!x.oc)return false;if(filt==='today'&&!x.tc)return false;if(filt==='week'&&!x.wc)return false;
+if(filt==='new'&&!x.r.isNew)return false;if(filt==='bad'&&(x.r.isNew||x.r.score>=70))return false;if(filt==='done'&&x.st!=='завершён')return false;
+if(src&&(x.c.source||'').trim()!==src)return false;
+if(q&&(x.c.name+' '+(x.c.phoneTail||'')+' '+(x.c.item||'')+' '+(x.c.source||'')).toLowerCase().indexOf(q)<0)return false;
+return true;});
+if(sort==='r')rows.sort((a,b)=>a.r.score-b.r.score);
+else if(sort==='d')rows.sort((a,b)=>(b.c.debt||0)-(a.c.debt||0));
+else if(sort==='n')rows.sort((a,b)=>a.c.name.localeCompare(b.c.name,'ru'));
+else rows.sort((a,b)=>{const ra=a.oc?0:a.tc?1:a.wc?2:3,rb=b.oc?0:b.tc?1:b.wc?2:3;return ra-rb||b.od-a.od;});
+document.getElementById('colBody').innerHTML=rows.map(x=>'<tr style="cursor:pointer" onclick="openProf(\''+x.c.hash+'\')"><td><b>'+esc(x.c.name)+'</b></td><td>…'+esc(x.c.phoneTail||'???')+'</td><td>'+esc(x.c.source||'—')+'</td><td><span class="pill '+x.r.cls+'">'+(x.r.isNew?'—':x.r.score)+'</span></td><td>'+x.st+(x.od?' <span class="pill p-b">'+x.od+' дн.</span>':'')+'</td><td><b>'+f(x.c.debt)+' ₽</b></td><td>'+(x.nd?fd(x.nd.date)+' / '+f(x.nd.need)+' ₽':'—')+'</td></tr>').join('')||'<tr><td colspan="7">Никого не найдено</td></tr>';
+}
+function openProf(h){cur=DB.clients.find(c=>c.hash===h);if(!cur)return;tab('col');document.getElementById('colList').classList.add('hide');document.getElementById('prof').classList.remove('hide');document.getElementById('pEdit').classList.add('hide');document.getElementById('rDate').value=td();const nd=nextDue(cur);document.getElementById('rAmt').value=nd?nd.need:'';renderProf();}
+function closeProf(){cur=null;document.getElementById('prof').classList.add('hide');document.getElementById('colList').classList.remove('hide');renderCol();}
+function renderProf(){
+const c=cur,r=rate(c),nd=nextDue(c);
+document.getElementById('pAv').textContent=(c.name||'?')[0].toUpperCase();
+document.getElementById('pName').textContent=c.name;
+document.getElementById('pSub').textContent='…'+(c.phoneTail||'???')+' · '+status(c)+(nd&&nd.late?' · просрочка':'');
+document.getElementById('pRate').innerHTML='<span class="pill '+r.cls+'" style="font-size:16px;padding:8px 14px">'+(r.isNew?'—':r.score)+'</span><div style="font-size:11px;text-align:center;margin-top:4px">'+r.label+'</div>';
+document.getElementById('pGrid').innerHTML=[['Товар',c.item],['Доход',c.income||'—'],['Откуда',c.source||'—'],['Режим',c.mode==='mini'?'Мини':'База'],['Договор',f(c.total)+' ₽'],['Оплачено',f(c.paidTotal)+' ₽'],['Остаток',f(c.debt)+' ₽'],['Просрочек',r.miss],['Переплата',f(c.wallet)+' ₽'],['Бонус',f(c.bonus)+' ₽']].map(x=>'<div class="it"><div class="k">'+x[0]+'</div><div class="v">'+esc(x[1])+'</div></div>').join('');
+const t=d0(new Date());
+document.getElementById('pSch').innerHTML=(c.schedule||[]).map(p=>{const v=p.paidSum||0,s=p.sum||0;let st,cl='';
+if(v>=s&&s>0){st='✓ Оплачен '+f(v)+(p.paidAt?' · отправлено '+fd(p.paidAt):'');cl='color:#2e7d32;font-weight:700';}
+else if(v>0){st='◐ Частично '+f(v)+' из '+f(s);cl='color:#ef6c00;font-weight:700';}
+else if(t>dl(p.date)){st='✕ Просрочен';cl='color:#c62828;font-weight:700';}
+else{st='○ Ожидает';cl='color:#6b7f73';}
+return '<tr><td>'+fd(p.date)+'</td><td>'+f(s)+' ₽</td><td style="'+cl+'">'+st+'</td></tr>';}).join('');
+const rec=(c.receipts||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+document.getElementById('pRec').innerHTML=rec.length?rec.map(x=>'<div class="rec"><b style="color:#1b5e20">+'+f(x.amount)+' ₽</b><span style="flex:1;font-size:12px;color:#8a998a">'+fd(x.date)+(x.txn?' · № '+esc(x.txn):'')+' · '+esc(x.by||'')+'</span><button class="btn bo sm" onclick="delReceipt(\''+x.id+'\')">🗑 Отменить</button></div>').join(''):'<p style="color:#8a998a">Чеков нет</p>';
+}
+async function push(c,action,detail,amount){
+const j=await api('/api/admin/save',{clients:[c],audit:[{action,entity:c.name,detail,amount}],message:action+': '+c.name,actor:actor()});
+DB=j;cur=DB.clients.find(x=>x.hash===c.hash)||cur;fillSrc();renderProf();
+}
+async function addReceipt(){
+const a=+document.getElementById('rAmt').value||0,d=document.getElementById('rDate').value||td(),tx=document.getElementById('rTxn').value.trim();
+if(a<=0){toast('Сумма больше 0',1);return;}
+if(d>td()){toast('Дата не может быть в будущем',1);return;}
+if(tx&&DB.clients.some(c=>(c.receipts||[]).some(r=>r.txn===tx))&&!confirm('Перевод № '+tx+' уже есть. Добавить?'))return;
+cur.receipts=cur.receipts||[];
+cur.receipts.push({id:'r_'+Date.now().toString(36),date:d,amount:a,txn:tx,by:actor(),seq:cur.receipts.length});
+try{await push(cur,'payment.add','чек '+fd(d)+(tx?' №'+tx:''),a);document.getElementById('rTxn').value='';const nd=nextDue(cur);document.getElementById('rAmt').value=nd?nd.need:'';toast('Принято '+f(a)+' ₽ ✓');}
+catch(e){cur.receipts.pop();toast(e.message,1);}
+}
+async function delReceipt(id){
+const r=(cur.receipts||[]).find(x=>x.id===id);
+if(!r||!confirm('Отменить чек '+f(r.amount)+' ₽ от '+fd(r.date)+'?'))return;
+const old=cur.receipts.slice();cur.receipts=cur.receipts.filter(x=>x.id!==id);
+try{await push(cur,'payment.void','отмена чека '+fd(r.date),r.amount);toast('Чек отменён');}
+catch(e){cur.receipts=old;toast(e.message,1);}
+}
+async function refund(){
+const w=cur.wallet||0;if(w<=0){toast('Переплаты нет',1);return;}
+const v=prompt('Вернуть из переплаты (доступно '+f(w)+' ₽):',w);if(v===null)return;
+const a=+v||0;if(a<=0||a>w){toast('Неверная сумма',1);return;}
+cur.refunds=cur.refunds||[];cur.refunds.push({id:'rf_'+Date.now().toString(36),date:td(),amount:a,by:actor()});
+try{await push(cur,'wallet.refund','возврат переплаты',a);toast('Возврат оформлен ✓');}
+catch(e){cur.refunds.pop();toast(e.message,1);}
+}
+function editToggle(){
+const b=document.getElementById('pEdit');
+if(b.classList.contains('hide')){
+document.getElementById('eName').value=cur.name;document.getElementById('eItem').value=cur.item;
+fillIncome(document.getElementById('eIncome'),cur.income);
+document.getElementById('eTail').value=cur.phoneTail||'';document.getElementById('eSource').value=cur.source||'';
+b.classList.remove('hide');
+}else b.classList.add('hide');
+}
+async function saveEdit(){
+const old=cur.name+'/'+cur.item;
+cur.name=document.getElementById('eName').value.trim()||cur.name;
+cur.item=document.getElementById('eItem').value.trim()||cur.item;
+cur.income=document.getElementById('eIncome').value;
+cur.phoneTail=document.getElementById('eTail').value.trim().slice(0,3);
+cur.source=document.getElementById('eSource').value.trim();
+try{await push(cur,'client.edit','было: '+old,0);document.getElementById('pEdit').classList.add('hide');toast('Сохранено ✓');}
+catch(e){toast(e.message,1);}
+}
+function remind(){
+const nd=nextDue(cur);
+let m='Здравствуйте, '+cur.name+'! Напоминаем о платеже по рассрочке YuNur («'+cur.item+'»)';
+m+=nd?': '+f(nd.need)+' ₽, срок '+fd(nd.date)+(nd.late?' — есть просрочка, внесите пожалуйста.':'.'):' — всё оплачено, спасибо!';
+m+=' Реквизиты мы никогда не меняем в переписке.';
+navigator.clipboard.writeText(m).then(()=>toast('Текст скопирован ✓'));
+}
+function statement(){
+const c=cur;let t='YuNur · выписка\n'+c.name+' — '+c.item+'\nДоговор: '+f(c.total)+' ₽\nОплачено: '+f(c.paidTotal)+' ₽\nОстаток: '+f(c.debt)+' ₽\nБонус: '+f(c.bonus)+' ₽\n\nГрафик:\n';
+(c.schedule||[]).forEach(p=>{const v=p.paidSum||0,s=p.sum||0;t+=fd(p.date)+' — '+f(s)+' ₽ — '+(v>=s?'оплачен'+(p.paidAt?' ('+fd(p.paidAt)+')':''):v>0?'частично '+f(v):'ожидает')+'\n';});
+t+='\nРеквизиты мы никогда не меняем в переписке.';
+navigator.clipboard.writeText(t).then(()=>toast('Выписка скопирована ✓'));
+}
+function renderInv(){
+document.getElementById('ivList').classList.remove('hide');document.getElementById('ivCard').classList.add('hide');
+let dep=0,net=0,inc=0;
+document.getElementById('ivBody').innerHTML=DB.investors.map(i=>{const m=invMetrics(i);dep+=m.dep;net+=m.net;inc+=m.inc;
+return '<tr style="cursor:pointer" onclick="openInv(\''+i.invCode+'\')"><td><b>'+esc(i.invCode)+'</b><br>'+esc(i.name)+'</td><td>'+(i.tier==='mini'?'Мини':'База')+'</td><td>'+f(m.onAcc)+'</td><td>'+f(m.net)+'</td><td>'+f(m.ret)+'</td><td>'+f(m.inc)+'</td></tr>';}).join('')||'<tr><td colspan="6">Инвесторов нет</td></tr>';
+document.getElementById('ivSum').innerHTML='Инвесторов: '+DB.investors.length+' · капитал <b>'+f(dep)+' ₽</b> · в обороте <b>'+f(net)+' ₽</b> · доход <b>'+f(inc)+' ₽</b>';
+}
+function tierHint(){const s=+document.getElementById('ivSum').value||0;document.getElementById('ivTier').value=(s>=500000&&s<1000000)?'mini':'base';}
+async function addInvestor(){
+const hex='0123456789ABCDEF';let code;
+do{code='INV-'+Array.from({length:6},()=>hex[Math.floor(Math.random()*16)]).join('');}while(DB.investors.some(i=>i.invCode===code));
+const inv={invCode:code,name:document.getElementById('ivName').value.trim(),phoneTail:document.getElementById('ivTail').value.trim(),sum:+document.getElementById('ivSum').value,tier:document.getElementById('ivTier').value,term:+document.getElementById('ivTerm').value||24,transactions:[],deals:[]};
+try{DB=await api('/api/admin/save',{investors:[inv],audit:[{action:'investor.add',entity:inv.name,detail:code,amount:inv.sum}],message:'investor: add',actor:actor()});renderInv();toast('Инвестор добавлен ✓ '+code);['ivName','ivTail','ivSum'].forEach(i=>document.getElementById(i).value='');}
+catch(e){toast(e.message,1);}
+}
+function openInv(code){
+curInv=DB.investors.find(i=>i.invCode===code);if(!curInv)return;
+document.getElementById('ivList').classList.add('hide');document.getElementById('ivCard').classList.remove('hide');
+document.getElementById('tu').classList.add('hide');document.getElementById('dl').classList.add('hide');
+document.getElementById('dlClient').innerHTML='<option value="">Выбрать клиента</option>'+DB.clients.map(c=>{const r=rate(c);return '<option value="'+c.hash+'">'+esc(c.name)+' ('+esc(c.item)+') · рейтинг '+(r.isNew?'—':r.score)+'</option>';}).join('');
+dlTerms();renderInvCard();
+}
+function closeInv(){curInv=null;renderInv();}
+function show(id){document.getElementById(id).classList.toggle('hide');}
+function renderInvCard(){
+const i=curInv,m=invMetrics(i);
+document.getElementById('ivName2').textContent=i.name+' · '+i.invCode;
+document.getElementById('ivGrid').innerHTML=[['Внесено',f(m.dep)+' ₽'],['На счёте',f(m.onAcc)+' ₽'],['В обороте',f(m.net)+' ₽'],['Возвращено',f(m.ret)+' ₽'],['Доход',f(m.inc)+' ₽'],['Сделок',(i.deals||[]).length]].map(x=>'<div class="it"><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join('');
+document.getElementById('ivTx').innerHTML=(i.transactions||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).map(t=>{const plus=t.type!=='take_for_product';
+return '<tr><td>'+fd(t.date)+'</td><td>'+(t.type==='deposit'?'взнос':t.type==='topup'?'пополнение':t.type==='take_for_product'?'взято на товар':'доход')+'</td><td>'+esc(t.name)+'</td><td style="color:'+(plus?'#1b5e20':'#c62828')+';font-weight:700">'+(plus?'+':'−')+f(t.amount)+'</td></tr>';}).join('');
+}
+async function topUp(){
+const a=+document.getElementById('tuAmt').value||0;if(a<=0){toast('Сумма больше 0',1);return;}
+curInv.transactions=curInv.transactions||[];
+curInv.transactions.push({id:'t_'+Date.now().toString(36),date:td(),type:'topup',amount:a});
+try{DB=await api('/api/admin/save',{investors:[curInv],audit:[{action:'investor.topup',entity:curInv.name,detail:'пополнение',amount:a}],message:'investor: topup',actor:actor()});
+curInv=DB.investors.find(x=>x.invCode===curInv.invCode);renderInvCard();document.getElementById('tuAmt').value='';toast('Пополнено ✓');}
+catch(e){curInv.transactions.pop();toast(e.message,1);}
+}
+function dlTerms(){const m=document.getElementById('dlMode').value;document.getElementById('dlTerm').innerHTML='<option value="">Выбрать</option>'+(m==='mini'?[1,2,3,4]:[3,6,10]).map(x=>'<option>'+x+'</option>').join('');}
+function dlPrev(){
+const a=+document.getElementById('dlAmt').value||0,d=+document.getElementById('dlDep').value||0,t=+document.getElementById('dlTerm').value||0,m=document.getElementById('dlMode').value;
+const b=document.getElementById('dlPrevBox');
+if(!a||!d||!t){b.textContent='Заполните поля';return;}
+const fin=a*(1-d/100),pct=m==='mini'?MINI*100*t:BASE[d]+t,mk=Math.round(fin*pct/100);
+b.innerHTML='Наценка <b>'+f(mk)+' ₽</b> · доход инвестора <b>'+f(Math.round(mk/t*.5))+' ₽/мес</b>';
+}
+async function takeDeal(){
+const ch=document.getElementById('dlClient').value;
+if(!ch){toast('Выберите клиента',1);return;}
+const d={id:'deal_'+Date.now(),productName:document.getElementById('dlName').value.trim(),amount:+document.getElementById('dlAmt').value,depositPercent:+document.getElementById('dlDep').value,term:+document.getElementById('dlTerm').value,mode:document.getElementById('dlMode').value,clientHash:ch};
+curInv.deals=curInv.deals||[];curInv.deals.push(d);
+try{DB=await api('/api/admin/save',{investors:[curInv],audit:[{action:'deal.create',entity:curInv.name,detail:d.productName,amount:d.amount}],message:'investor: deal',actor:actor()});
+curInv=DB.investors.find(x=>x.invCode===curInv.invCode);renderInvCard();document.getElementById('dl').classList.add('hide');toast('Сделка сохранена ✓');}
+catch(e){curInv.deals.pop();toast(e.message,1);}
+}
+async function check(){
+document.getElementById('chk').innerHTML='Проверяем…';
+try{const j=await api('/api/admin/check');
+document.getElementById('chk').innerHTML=j.issues.length?j.issues.map(i=>'<div style="padding:9px 0;border-bottom:1px solid #eef4ee"><span class="pill '+(i.sev==='bad'?'p-b':'p-w')+'">'+(i.sev==='bad'?'критично':'внимание')+'</span> <b>'+esc(i.t)+'</b> — '+esc(i.d)+'</div>').join(''):'<p style="color:#2e7d32;font-weight:700">✅ Расхождений нет</p>';
+}catch(e){document.getElementById('chk').textContent=e.message;}
+}
+function renderAud(){
+const q=(document.getElementById('aq').value||'').toLowerCase();
+const rows=(DB.audit||[]).slice().reverse().filter(a=>!q||(a.actor+' '+a.action+' '+a.entity+' '+a.detail+' '+a.amount).toLowerCase().indexOf(q)>=0);
+document.getElementById('audBody').innerHTML=rows.slice(0,300).map(a=>'<tr><td>'+new Date(a.ts).toLocaleString('ru-RU')+'</td><td><b>'+esc(a.actor)+'</b></td><td>'+esc(a.action)+'</td><td>'+esc(a.entity)+'</td><td style="font-size:12px;color:#5c6f5c">'+esc(a.detail)+'</td><td>'+(a.amount?f(a.amount)+' ₽':'—')+'</td></tr>').join('')||'<tr><td colspan="6">Записей нет</td></tr>';
+}
+function backup(){
+const b=new Blob([JSON.stringify({clients:DB.clients,investors:DB.investors,audit:DB.audit},null,2)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='yunur-backup-'+td()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Бэкап скачан ✓');
+}
+function saveWa(){localStorage.setItem('yn_wa',document.getElementById('waNum').value.trim());toast('Номер сохранён ✓');}
+window.addEventListener('DOMContentLoaded',()=>{
+fillIncome(document.getElementById('ncIncome'));document.getElementById('ncStart').value=td();setMode('base');
+if(T){document.getElementById('login').classList.add('hide');document.getElementById('app').classList.remove('hide');document.getElementById('whoChip').textContent='👤 '+actor();load().then(()=>tab('ov')).catch(e=>{toast(e.message,1);out();});}
+});
+</script></body></html>
