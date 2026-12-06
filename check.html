@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Диагностика системы — YuNur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+--bg:#071a13;--bg2:#0f2d21;--surf:#143a2b;--surf2:#1a4735;--over:#0b241a;
+--line:rgba(227,192,92,.26);--line2:rgba(255,255,255,.09);
+--gold:#e3c05c;--gold2:#f7e7b6;--ink:#f3efe6;--muted:#9fb8a9;
+--mint:#5fe3a1;--amber:#ffc247;--coral:#ff7a7a;--sky:#63c7f5;--violet:#b79bff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scrollbar-color:var(--gold) var(--bg);scrollbar-width:thin}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg);border-left:1px solid rgba(227,192,92,.12)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:9px;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#fff2cf,var(--gold2))}
+::-webkit-scrollbar-corner{background:var(--bg)}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-variant-numeric:tabular-nums;position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+background:
+ radial-gradient(900px 500px at 88% -8%,rgba(95,227,161,.14),transparent 62%),
+ radial-gradient(760px 460px at 6% 4%,rgba(227,192,92,.16),transparent 60%),
+ radial-gradient(700px 520px at 50% 108%,rgba(99,199,245,.10),transparent 62%),
+ linear-gradient(168deg,var(--bg2),var(--bg) 62%)}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+background-image:url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e3c05c' stroke-opacity='0.055'%3E%3Crect x='26' y='26' width='32' height='32'/%3E%3Crect x='26' y='26' width='32' height='32' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='7'/%3E%3C/g%3E%3C/svg%3E")}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 18px 70px;position:relative;z-index:1}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(320%)}}
+.hero{background:linear-gradient(140deg,var(--surf2),var(--surf) 55%,#123527);border:1px solid var(--line);border-radius:24px;padding:28px 26px;position:relative;overflow:hidden;margin-bottom:18px;animation:rise .5s ease both}
+.hero::after{content:'';position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(227,192,92,.3),transparent 68%)}
+.hero::before{content:'';position:absolute;left:0;top:0;height:2px;width:34%;background:linear-gradient(90deg,transparent,var(--mint),var(--gold),transparent);animation:sweep 5.5s linear infinite}
+.hero h1{font-family:'Playfair Display',serif;font-size:31px;color:var(--gold2);margin-bottom:7px;letter-spacing:-.01em}
+.hero p{color:var(--muted);font-size:14px;max-width:640px;line-height:1.6}
+.hero .mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mint);margin-top:10px;word-break:break-all}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.sum{background:linear-gradient(160deg,var(--surf),var(--surf2));border:1px solid var(--line2);border-radius:16px;padding:16px;position:relative;overflow:hidden;animation:rise .5s ease both}
+.sum::before{content:'';position:absolute;inset:0 0 auto 0;height:3px}
+.sum.ok::before{background:linear-gradient(90deg,transparent,var(--mint),transparent)}
+.sum.warn::before{background:linear-gradient(90deg,transparent,var(--amber),transparent)}
+.sum.bad::before{background:linear-gradient(90deg,transparent,var(--coral),transparent)}
+.sum.tot::before{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sum .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800}
+.sum .v{font-size:32px;font-weight:800;margin-top:6px;line-height:1}
+.sum.ok .v{color:var(--mint)}.sum.warn .v{color:var(--amber)}.sum.bad .v{color:var(--coral)}.sum.tot .v{color:var(--gold2)}
+.bar{height:9px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:18px;border:1px solid var(--line2)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .4s ease;border-radius:6px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.btn{padding:13px 20px;border:none;border-radius:13px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn.gold{background:linear-gradient(135deg,#f5d67e,var(--gold) 60%,#c9a227);color:#14301f;box-shadow:0 10px 24px rgba(201,162,39,.28)}
+.btn.gold:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(201,162,39,.4)}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--gold2)}
+.btn.ghost:hover{background:rgba(227,192,92,.14)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.sec{background:linear-gradient(160deg,var(--surf),var(--surf2));border:1px solid var(--line2);border-radius:20px;margin-bottom:16px;overflow:hidden;animation:rise .5s ease both}
+.sec-h{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;user-select:none;border-bottom:1px solid transparent}
+.sec-h:hover{background:rgba(255,255,255,.04)}
+.sec.open .sec-h{border-bottom-color:var(--line2)}
+.sec-t{font-size:16px;font-weight:800;color:var(--gold2)}
+.sec-s{font-size:12px;color:var(--muted);margin-top:3px}
+.arw{color:var(--gold);font-size:12px;transition:transform .3s}
+.sec.open .arw{transform:rotate(180deg)}
+.sec-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.sec.open .sec-b{grid-template-rows:1fr}
+.sec-i{overflow:hidden;min-height:0}
+.pad{padding:6px 22px 20px}
+.chk{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.chk:last-child{border-bottom:none}
+.ico{width:30px;height:30px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--muted)}
+.ico.run{border-color:var(--sky);color:var(--sky)}
+.ico.run span{display:block;width:13px;height:13px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.ico.ok{border-color:rgba(95,227,161,.5);background:rgba(95,227,161,.14);color:var(--mint)}
+.ico.warn{border-color:rgba(255,194,71,.5);background:rgba(255,194,71,.14);color:var(--amber)}
+.ico.bad{border-color:rgba(255,122,122,.5);background:rgba(255,122,122,.14);color:var(--coral)}
+.chk-b{flex:1;min-width:0}
+.chk-t{font-size:14px;font-weight:700;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:800;padding:2px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.05em}
+.tag.ok{background:rgba(95,227,161,.16);color:var(--mint)}
+.tag.warn{background:rgba(255,194,71,.16);color:var(--amber)}
+.tag.bad{background:rgba(255,122,122,.16);color:var(--coral)}
+.tag.wait{background:rgba(255,255,255,.08);color:var(--muted)}
+.tag.info{background:rgba(99,199,245,.16);color:var(--sky)}
+.chk-d{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.55;word-break:break-word}
+.chk-d code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:rgba(0,0,0,.3);padding:1px 6px;border-radius:5px;color:var(--gold2)}
+.fix{margin-top:8px;font-size:12.5px;color:var(--amber);background:rgba(255,194,71,.08);border-left:3px solid var(--amber);padding:8px 11px;border-radius:8px;line-height:1.55}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.test{background:rgba(7,26,19,.5);border:1px solid var(--line2);border-radius:16px;padding:17px}
+.test h4{font-size:14px;color:var(--gold2);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.test p{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800;margin-bottom:5px}
+.fld input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.05);color:var(--ink);font-family:inherit;font-size:14px}
+.fld input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,192,92,.16)}
+.fld input::placeholder{color:rgba(243,239,230,.32)}
+.res{margin-top:11px;font-size:12.5px;padding:11px 13px;border-radius:11px;line-height:1.6;display:none;word-break:break-word}
+.res.show{display:block;animation:rise .3s ease both}
+.res.ok{background:rgba(95,227,161,.1);border:1px solid rgba(95,227,161,.35);color:#c7f7e0}
+.res.bad{background:rgba(255,122,122,.1);border:1px solid rgba(255,122,122,.35);color:#ffd6d6}
+.res b{color:#fff}
+.log{background:#04120d;border:1px solid var(--line2);border-radius:14px;padding:14px;max-height:250px;overflow-y:auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.75}
+.log div{display:flex;gap:9px}
+.log .t{color:#4d7a68;flex-shrink:0}
+.log .m{color:var(--muted)}
+.log .m.ok{color:var(--mint)}.log .m.warn{color:var(--amber)}.log .m.bad{color:var(--coral)}.log .m.info{color:var(--sky)}
+.note{background:rgba(99,199,245,.08);border-left:3px solid var(--sky);padding:12px 15px;border-radius:10px;font-size:12.5px;color:#cfe9f7;line-height:1.65;margin-bottom:14px}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin-top:22px;line-height:1.7}
+.foot b{color:var(--gold2)}
+@media(max-width:640px){.hero h1{font-size:24px}.sum .v{font-size:26px}.wrap{padding:18px 13px 50px}.pad{padding:6px 15px 18px}.sec-h{padding:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="grain"></div>
+<div class="wrap">
+
+<div class="hero">
+<h1>🩺 Диагностика YuNur</h1>
+<p>Проверяет шлюз, все три кабинета, все API и остатки старых открытых данных. Ничего не меняет — только читает и честно показывает результат.</p>
+<div class="mono" id="apiLine">шлюз: https://shiny-mode-a002.faust-412.workers.dev</div>
+</div>
+
+<div class="summary">
+<div class="sum tot"><div class="k">Проверок</div><div class="v" id="nTot">0</div></div>
+<div class="sum ok"><div class="k">Работает</div><div class="v" id="nOk">0</div></div>
+<div class="sum warn"><div class="k">Внимание</div><div class="v" id="nWarn">0</div></div>
+<div class="sum bad"><div class="k">Сломано</div><div class="v" id="nBad">0</div></div>
+</div>
+
+<div class="bar"><i id="prog"></i></div>
+
+<div class="toolbar">
+<button class="btn gold" id="runBtn" onclick="runAll()">⟳ Проверить всё заново</button>
+<button class="btn ghost" onclick="copyReport()">📋 Скопировать отчёт</button>
+<button class="btn ghost" onclick="toggleAll()">↕ Развернуть / свернуть</button>
+</div>
+
+<div class="sec open" id="s1">
+<div class="sec-h" onclick="tog('s1')"><div><div class="sec-t">🔌 Шлюз и API</div><div class="sec-s">мозг системы: отвечает ли и пускает ли по паролю</div></div><span class="arw">▼</span></div>
+<div class="sec-b"><div class="sec-i"><div class="pad" id="gApi"></div></div></div>
+</div>
+
+<div class="sec open" id="s2">
+<div class="sec-h" onclick="tog('s2')"><div><div class="sec-t">📄 Страницы кабинетов</div><div class="sec-s">существуют ли файлы и вписан ли в них адрес шлюза</div></div><span class="arw">▼</span></div>
+<div class="sec-b"><div class="sec-i"><div class="pad" id="gPages"></div></div></div>
+</div>
+
+<div class="sec open" id="s3">
+<div class="sec-h" onclick="tog('s3')"><div><div class="sec-t">🔒 Sicherheit · утечки старых данных</div><div class="sec-s">главное: скачивается ли база без пароля</div></div><span class="arw">▼</span></div>
+<div class="sec-b"><div class="sec-i"><div class="pad" id="gSec"></div></div></div>
+</div>
+
+<div class="sec open" id="s4">
+<div class="sec-h" onclick="tog('s4')"><div><div class="sec-t">🧪 Живой вход — проверь своими данными</div><div class="sec-s">реальные запросы к шлюзу, как это делает клиент</div></div><span class="arw">▼</span></div>
+<div class="sec-b"><div class="sec-i"><div class="pad">
+<div class="note">Автопроверка выше проверяет только «отвечает / не отвечает». Здесь можно ввести настоящие данные и увидеть, пускает ли система и что именно она отдаёт.</div>
+<div class="tests">
+
+<div class="test">
+<h4>📱 Клиент</h4>
+<p>Телефон и код договора из WhatsApp.</p>
+<div class="fld"><label>Телефон</label><input id="tPhone" placeholder="+7 ..."></div>
+<div class="fld"><label>Код договора</label><input id="tCode" placeholder="YN-..."></div>
+<button class="btn ghost" style="width:100%" onclick="testClient()">Проверить вход</button>
+<div class="res" id="rClient"></div>
+</div>
+
+<div class="test">
+<h4>💰 Инвестор</h4>
+<p>Код INV и последние 3 цифры телефона.</p>
+<div class="fld"><label>Код инвестора</label><input id="tInv" placeholder="INV-..."></div>
+<div class="fld"><label>3 цифры</label><input id="tTail" maxlength="3" placeholder="123"></div>
+<button class="btn ghost" style="width:100%" onclick="testInvestor()">Проверить вход</button>
+<div class="res" id="rInv"></div>
+</div>
+
+<div class="test">
+<h4>🛠 Админка</h4>
+<p>Мастер-код. При успехе покажет, сколько записей видит шлюз.</p>
+<div class="fld"><label>Мастер-код</label><input type="password" id="tMaster" placeholder="••••••"></div>
+<button class="btn ghost" style="width:100%" onclick="testAdmin()">Проверить вход</button>
+<div class="res" id="rAdmin"></div>
+</div>
+
+</div>
+</div></div></div>
+</div>
+
+<div class="sec open" id="s5">
+<div class="sec-h" onclick="tog('s5')"><div><div class="sec-t">📜 Журнал проверки</div><div class="sec-s">что именно происходило, по шагам</div></div><span class="arw">▼</span></div>
+<div class="sec-b"><div class="sec-i"><div class="pad"><div class="log" id="log"></div></div></div></div>
+</div>
+
+<div class="foot">YuNur · страница только читает данные и ничего не сохраняет<br><b>Реквизиты мы никогда не меняем в переписке.</b></div>
+</div>
+
+<script>
+const API='https://shiny-mode-a002.faust-412.workers.dev';
+const BASE=location.origin+location.pathname.replace(/[^/]*$/,'');
+const RAW_PUB='https://raw.githubusercontent.com/Faust-412/YuNur/main/';
+const RAW_PRIV='https://raw.githubusercontent.com/Faust-412/YuNur-data/main/';
+let RESULTS=[],running=false;
+
+const CHECKS=[
+{g:'gApi',id:'gw',t:'Шлюз отвечает',d:'Корневой адрес должен вернуть JSON с «Не найдено» — это признак, что код задеплоен.',
+ run:async()=>{const r=await req(API+'/',{method:'GET'});
+  if(r.err)return bad('Нет связи: '+r.err,'Открой '+API+' в новой вкладке. Если там «Hello World» — код воркера не вставлен или не нажат Deploy.');
+  let j=null;try{j=JSON.parse(r.text)}catch(e){}
+  if(j&&j.ok===false)return ok('Шлюз жив, ответил JSON: «'+(j.error||'')+'»');
+  if(/Hello World/i.test(r.text))return bad('Отвечает заглушка Hello World','Воркер → Edit code → Cmd+A → Delete → вставить worker.js → Deploy.');
+  return warn('Ответ неожиданный: '+r.text.slice(0,90),'Проверь, что вставлен именно worker.js из инструкции.');}},
+
+{g:'gApi',id:'apiCl',t:'API входа клиента',d:'POST с пустыми данными должен вернуть «Договор не найден» — значит маршрут работает.',
+ run:async()=>{const r=await req(API+'/api/client/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:'70000000000',code:'YN-TESTTEST00'})});
+  if(r.err)return bad('Нет связи: '+r.err,'Чаще всего это CORS: в воркере переменная ALLOW_ORIGIN должна быть https://faust-412.github.io');
+  if(r.status===404)return ok('Маршрут работает, тестовый договор не найден — так и должно быть');
+  if(r.status===429)return warn('Сработала защита от перебора (429)','Подожди 5 минут и запусти проверку снова.');
+  if(r.status===200)return warn('Тестовый договор найден?!','Проверь базу — там не должно быть записи с кодом YN-TESTTEST00.');
+  return bad('Ответ '+r.status+': '+r.text.slice(0,110),'Проверь код воркера и переменные REPO / GH_TOKEN.');}},
+
+{g:'gApi',id:'apiInv',t:'API входа инвестора',d:'Должен вернуть «Инвестор не найден» на тестовые данные.',
+ run:async()=>{const r=await req(API+'/api/investor/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:'INV-TEST00',tail:'000'})});
+  if(r.err)return bad('Нет связи: '+r.err,'Проверь ALLOW_ORIGIN и что воркер задеплоен.');
+  if(r.status===404)return ok('Маршрут работает, тестовый инвестор не найден — правильно');
+  if(r.status===429)return warn('Защита от перебора (429)','Подожди 5 минут.');
+  return bad('Ответ '+r.status+': '+r.text.slice(0,110),'Проверь код воркера.');}},
+
+{g:'gApi',id:'apiAd',t:'API входа админа + защита',d:'Неверный мастер-код обязан давать «Доступ запрещён».',
+ run:async()=>{const r=await req(API+'/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({master:'__wrong__'+Date.now()})});
+  if(r.err)return bad('Нет связи: '+r.err,'Проверь ALLOW_ORIGIN.');
+  if(r.status===403)return ok('Неверный код отклонён — защита работает');
+  if(r.status===429)return warn('Защита от перебора (429)','Слишком много попыток, подожди 15 минут.');
+  if(r.status===200)return bad('ПУСТИЛО С НЕВЕРНЫМ КОДОМ!','Срочно проверь переменную MASTER_CODE в воркере и код маршрута /api/admin/login.');
+  return bad('Ответ '+r.status+': '+r.text.slice(0,110),'Проверь код воркера.');}},
+
+{g:'gApi',id:'apiGuard',t:'Данные закрыты без сессии',d:'Запрос всей базы без токена обязан отбиваться.',
+ run:async()=>{const r=await req(API+'/api/admin/data',{method:'GET'});
+  if(r.err)return bad('Нет связи: '+r.err,'Проверь ALLOW_ORIGIN.');
+  if(r.status===401)return ok('Без сессии база не отдаётся — правильно');
+  if(r.status===200)return bad('БАЗА ОТДАЁТСЯ БЕЗ ПАРОЛЯ!','Проверь блок проверки токена в воркере.');
+  return warn('Ответ '+r.status,'Ожидался 401.');}},
+
+{g:'gPages',id:'pPay',t:'payments.html — кабинет клиента',d:'Файл существует, адрес шлюза вписан, старых чтений базы нет.',
+ run:async()=>pageCheck('payments.html')},
+{g:'gPages',id:'pAdm',t:'admin.html — твоя админка',d:'Файл существует и адрес шлюза вписан.',
+ run:async()=>pageCheck('admin.html')},
+{g:'gPages',id:'pInv',t:'investor.html — кабинет инвестора',d:'Файл существует и адрес шлюза вписан.',
+ run:async()=>pageCheck('investor.html')},
+
+{g:'gSec',id:'sOldCl',t:'Старая база клиентов убрана',d:'data/clients.json в публичном репо не должен открываться.',
+ run:async()=>leakCheck(BASE+'data/clients.json','clients.json','Удали папку data из публичного репо. Одного удаления мало — данные остаются в истории, репо нужно пересоздать.')},
+{g:'gSec',id:'sOldInv',t:'Старая база инвесторов убрана',d:'data/investors.json не должен открываться.',
+ run:async()=>leakCheck(BASE+'data/investors.json','investors.json','Удали папку data и пересоздай публичный репо, чтобы стереть историю.')},
+{g:'gSec',id:'sOldAdm',t:'Старая админка убрана',d:'yn-office-cc0a6.html содержит хеш мастер-кода — его быть не должно.',
+ run:async()=>leakCheck(BASE+'yn-office-cc0a6.html','yn-office-cc0a6.html','Удали файл из публичного репо и пересоздай репо, чтобы убрать его из истории.')},
+{g:'gSec',id:'sRaw',t:'Прямая ссылка на старую базу',d:'raw.githubusercontent — тот адрес, по которому базу скачивают без пароля.',
+ run:async()=>leakCheck(RAW_PUB+'data/clients.json','raw clients.json','Это главный канал утечки. Пересоздай публичный репо без папки data.')},
+{g:'gSec',id:'sPriv',t:'Приватный репо закрыт',d:'YuNur-data не должен отдавать файлы по прямой ссылке.',
+ run:async()=>{const r=await req(RAW_PRIV+'clients.json',{method:'GET'});
+  if(r.err)return warn('Не удалось проверить: '+r.err,'Открой ссылку вручную.');
+  if(r.status===404||r.status===401||r.status===403)return ok('Приватный репо закрыт — снаружи файлы не видны');
+  if(r.status===200)return bad('ПРИВАТНЫЙ РЕПО ОТКРЫТ!','Проверь: YuNur-data → Settings → Danger Zone → Change visibility → Private.');
+  return warn('Ответ '+r.status,'Проверь видимость репозитория.');}}
+];
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function ok(d){return{s:'ok',d}}
+function warn(d,f){return{s:'warn',d,f}}
+function bad(d,f){return{s:'bad',d,f}}
+async function req(url,opt){
+const c=new AbortController();const to=setTimeout(()=>c.abort(),14000);
+try{const r=await fetch(url,Object.assign({cache:'no-store'},opt,{signal:c.signal}));
+const t=await r.text();clearTimeout(to);return{status:r.status,text:t,ok:r.ok};}
+catch(e){clearTimeout(to);return{err:e.name==='AbortError'?'таймаут 14 сек':(e.message||'сетевая ошибка')};}
+}
+async function pageCheck(name){
+const r=await req(BASE+name,{method:'GET'});
+if(r.err)return bad('Не удалось загрузить: '+r.err,'Проверь интернет.');
+if(r.status===404)return bad('Файла нет (404)','Создай '+name+' в публичном репо YuNur: Add file → Create new file.');
+if(r.status!==200)return warn('Ответ '+r.status,'GitHub Pages мог ещё не обновиться, подожди 1–2 минуты.');
+const m=r.text.match(/const\s+API\s*=\s*['"]([^'"]*)['"]/);
+if(!m)return bad('В файле не найден адрес шлюза','Похоже, залит не тот файл. Возьми версию из инструкции.');
+if(!m[1])return bad('Адрес шлюза пустой','Впиши в строку const API=\''+API+'\' и сделай Commit.');
+if(m[1].replace(/\/$/,'')!==API)return warn('Адрес шлюза другой: '+m[1],'Ожидался '+API+'. Если воркер тот же — всё в порядке.');
+if(name==='payments.html'&&/data\/clients\.json/.test(r.text))return warn('Страница всё ещё читает data/clients.json','Залей новую версию payments.html — она ходит только в шлюз.');
+return ok('Файл на месте, шлюз вписан: '+m[1]);
+}
+async function leakCheck(url,label,fix){
+const r=await req(url,{method:'GET'});
+if(r.err)return warn('Не удалось проверить '+label+': '+r.err,'Открой ссылку вручную и убедись, что там 404.');
+if(r.status===404)return ok('Не открывается (404) — данных снаружи нет');
+if(r.status===200){let n='';try{const j=JSON.parse(r.text);if(Array.isArray(j))n=' Записей внутри: '+j.length+'.'}catch(e){}
+return bad('ОТКРЫВАЕТСЯ БЕЗ ПАРОЛЯ.'+n,fix);}
+return warn('Ответ '+r.status,'Проверь вручную: '+url);
+}
+
+function logLine(msg,cls){
+const l=document.getElementById('log');
+const d=document.createElement('div');
+const t=new Date().toLocaleTimeString('ru-RU');
+d.innerHTML='<span class="t">'+t+'</span><span class="m '+(cls||'')+'">'+esc(msg)+'</span>';
+l.appendChild(d);l.scrollTop=l.scrollHeight;
+}
+function tog(id){document.getElementById(id).classList.toggle('open');}
+function toggleAll(){
+const secs=[...document.querySelectorAll('.sec')];
+const anyClosed=secs.some(s=>!s.classList.contains('open'));
+secs.forEach(s=>s.classList.toggle('open',anyClosed));
+}
+function row(c){
+return '<div class="chk" id="c_'+c.id+'"><div class="ico" id="i_'+c.id+'">·</div><div class="chk-b"><div class="chk-t">'+esc(c.t)+' <span class="tag wait" id="t_'+c.id+'">ожидает</span></div><div class="chk-d" id="d_'+c.id+'">'+esc(c.d)+'</div><div id="f_'+c.id+'"></div></div></div>';
+}
+function paint(){
+['gApi','gPages','gSec'].forEach(g=>{
+document.getElementById(g).innerHTML=CHECKS.filter(c=>c.g===g).map(row).join('');
+});
+}
+function setChk(c,state,detail,fix){
+const i=document.getElementById('i_'+c.id),t=document.getElementById('t_'+c.id),d=document.getElementById('d_'+c.id),f=document.getElementById('f_'+c.id);
+if(!i)return;
+i.className='ico '+state;
+i.innerHTML=state==='ok'?'✓':state==='warn'?'!':state==='bad'?'✕':'·';
+t.className='tag '+state;
+t.textContent=state==='ok'?'работает':state==='warn'?'внимание':state==='bad'?'сломано':'ожидает';
+d.innerHTML=detail;
+f.innerHTML=fix?'<div class="fix">→ '+esc(fix)+'</div>':'';
+}
+function counters(){
+const okN=RESULTS.filter(r=>r.s==='ok').length,w=RESULTS.filter(r=>r.s==='warn').length,b=RESULTS.filter(r=>r.s==='bad').length;
+document.getElementById('nTot').textContent=RESULTS.length;
+document.getElementById('nOk').textContent=okN;
+document.getElementById('nWarn').textContent=w;
+document.getElementById('nBad').textContent=b;
+}
+async function runAll(){
+if(running)return;running=true;
+const btn=document.getElementById('runBtn');btn.disabled=true;btn.textContent='Проверяем…';
+RESULTS=[];paint();counters();
+document.getElementById('log').innerHTML='';
+logLine('Старт проверки. Шлюз: '+API,'info');
+for(let k=0;k<CHECKS.length;k++){
+const c=CHECKS[k];
+const i=document.getElementById('i_'+c.id);
+i.className='ico run';i.innerHTML='<span></span>';
+document.getElementById('t_'+c.id).className='tag info';
+document.getElementById('t_'+c.id).textContent='проверка';
+let res;
+try{res=await c.run();}catch(e){res=bad('Ошибка проверки: '+(e.message||e),'Попробуй ещё раз.');}
+setChk(c,res.s,res.d,res.f);
+RESULTS.push({t:c.t,s:res.s,d:res.d,f:res.f||''});
+logLine(c.t+' — '+(res.s==='ok'?'OK':res.s==='warn'?'ВНИМАНИЕ':'СЛОМАНО')+' · '+res.d.replace(/<[^>]+>/g,''),res.s);
+document.getElementById('prog').style.width=Math.round((k+1)/CHECKS.length*100)+'%';
+counters();
+}
+const b=RESULTS.filter(r=>r.s==='bad').length,w=RESULTS.filter(r=>r.s==='warn').length;
+logLine(b===0&&w===0?'Итог: всё работает 🎉':b===0?'Итог: критичных поломок нет, но есть '+w+' предупреждений':'Итог: сломано '+b+', предупреждений '+w,b===0?(w?'warn':'ok'):'bad');
+btn.disabled=false;btn.textContent='⟳ Проверить всё заново';running=false;
+}
+function showRes(id,good,html){
+const e=document.getElementById(id);
+e.className='res show '+(good?'ok':'bad');
+e.innerHTML=html;
+}
+async function testClient(){
+const p=document.getElementById('tPhone').value,c=document.getElementById('tCode').value;
+if(!p||!c){showRes('rClient',false,'Введи телефон и код договора.');return;}
+showRes('rClient',true,'Отправляем запрос…');
+const r=await req(API+'/api/client/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:p,code:c})});
+if(r.err){showRes('rClient',false,'Нет связи со шлюзом: '+esc(r.err));return;}
+let j=null;try{j=JSON.parse(r.text)}catch(e){}
+if(j&&j.ok&&j.client){const cl=j.client;
+showRes('rClient',true,'<b>Вход работает.</b><br>Клиент: <b>'+esc(cl.name)+'</b><br>Товар: '+esc(cl.item)+'<br>Договор: '+Number(cl.total).toLocaleString('ru-RU')+' ₽<br>Оплачено: '+Number(cl.paidTotal).toLocaleString('ru-RU')+' ₽<br>Остаток: <b>'+Number(cl.debt).toLocaleString('ru-RU')+' ₽</b><br>Платежей в графике: '+(cl.schedule||[]).length);
+logLine('Клиентский вход успешен: '+cl.name,'ok');
+}else{showRes('rClient',false,'Не пустило ('+r.status+'): '+esc(j&&j.error||r.text.slice(0,140)));logLine('Клиентский вход отклонён: '+r.status,'warn');}
+}
+async function testInvestor(){
+const c=document.getElementById('tInv').value,t=document.getElementById('tTail').value;
+if(!c||!t){showRes('rInv',false,'Введи код инвестора и 3 цифры.');return;}
+showRes('rInv',true,'Отправляем запрос…');
+const r=await req(API+'/api/investor/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,tail:t})});
+if(r.err){showRes('rInv',false,'Нет связи: '+esc(r.err));return;}
+let j=null;try{j=JSON.parse(r.text)}catch(e){}
+if(j&&j.ok&&j.investor){const v=j.investor,m=v.metrics||{};
+showRes('rInv',true,'<b>Вход работает.</b><br>Инвестор: <b>'+esc(v.name)+'</b><br>Внесено: '+Number(m.dep||0).toLocaleString('ru-RU')+' ₽<br>На счёте: '+Number(m.onAcc||0).toLocaleString('ru-RU')+' ₽<br>В обороте: '+Number(m.net||0).toLocaleString('ru-RU')+' ₽<br>Доход: '+Number(m.inc||0).toLocaleString('ru-RU')+' ₽<br>Сделок: '+(v.deals||[]).length);
+logLine('Вход инвестора успешен: '+v.name,'ok');
+}else{showRes('rInv',false,'Не пустило ('+r.status+'): '+esc(j&&j.error||r.text.slice(0,140)));logLine('Вход инвестора отклонён: '+r.status,'warn');}
+}
+async function testAdmin(){
+const m=document.getElementById('tMaster').value;
+if(!m){showRes('rAdmin',false,'Введи мастер-код.');return;}
+showRes('rAdmin',true,'Проверяем код…');
+const r=await req(API+'/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({master:m})});
+if(r.err){showRes('rAdmin',false,'Нет связи: '+esc(r.err));return;}
+let j=null;try{j=JSON.parse(r.text)}catch(e){}
+if(!j||!j.ok||!j.token){showRes('rAdmin',false,'Не пустило ('+r.status+'): '+esc(j&&j.error||r.text.slice(0,140))+'<br>Если код верный — проверь переменную MASTER_CODE в воркере.');logLine('Вход админа отклонён: '+r.status,'warn');return;}
+const d=await req(API+'/api/admin/data',{method:'GET',headers:{Authorization:'Bearer '+j.token}});
+let dj=null;try{dj=JSON.parse(d.text)}catch(e){}
+if(dj&&dj.ok){
+const deals=(dj.investors||[]).reduce((s,i)=>s+((i.deals||[]).length),0);
+showRes('rAdmin',true,'<b>Админка работает.</b><br>Клиентов в базе: <b>'+(dj.clients||[]).length+'</b><br>Инвесторов: <b>'+(dj.investors||[]).length+'</b><br>Сделок: '+deals+'<br>Записей журнала: '+(dj.audit||[]).length);
+logLine('Вход админа успешен, база прочитана','ok');
+}else{showRes('rAdmin',false,'Код принят, но база не читается ('+d.status+'): '+esc(dj&&dj.error||d.text.slice(0,140))+'<br>Проверь GH_TOKEN и REPO в воркере.');logLine('Админ: код принят, база не читается','bad');}
+}
+function copyReport(){
+let t='YuNur · отчёт диагностики\n'+new Date().toLocaleString('ru-RU')+'\nШлюз: '+API+'\n\n';
+RESULTS.forEach(r=>{t+=(r.s==='ok'?'[OK] ':r.s==='warn'?'[!] ':'[X] ')+r.t+'\n    '+r.d.replace(/<[^>]+>/g,'')+'\n'+(r.f?'    → '+r.f+'\n':'');});
+const okN=RESULTS.filter(r=>r.s==='ok').length,w=RESULTS.filter(r=>r.s==='warn').length,b=RESULTS.filter(r=>r.s==='bad').length;
+t+='\nИтого: работает '+okN+', внимание '+w+', сломано '+b+'\n';
+navigator.clipboard.writeText(t).then(()=>{
+const btn=event&&event.target;if(btn){const o=btn.textContent;btn.textContent='✓ Скопировано';setTimeout(()=>btn.textContent=o,1800);}
+logLine('Отчёт скопирован в буфер','info');
+}).catch(()=>{window.prompt('Скопируй отчёт:',t);});
+}
+document.getElementById('apiLine').textContent='шлюз: '+API;
+paint();
+runAll();
+</script>
+</body></html>
