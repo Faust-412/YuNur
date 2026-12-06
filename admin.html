@@ -11,17 +11,17 @@ body{font-family:'DM Sans',sans-serif;background:#f4f7f4;color:#1a1a1a;font-vari
 .lb{background:#fff;padding:36px;border-radius:16px;width:100%;max-width:380px;animation:u .4s ease both}
 .lb h1{color:#1b5e20;text-align:center;margin-bottom:22px;font-size:25px}
 .lb input{width:100%;padding:13px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;font-family:inherit;margin-bottom:14px}
-.btn{padding:12px 20px;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;width:100%;transition:.2s}
+.btn{padding:12px 20px;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;width:100%;transition:.18s}
 .bg{background:#1b5e20;color:#fff}.bg:hover{background:#2e7d32}
-.bo{background:#fff;border:2px solid #1b5e20;color:#1b5e20}.bo:hover{background:#1b5e20;color:#fff}
+.bo{background:#fff;border:2px solid #1b5e20;color:#1b5e20}.bo:hover{background:#e8f5e9}
 .bgold{background:linear-gradient(135deg,#d9b53a,#c9a227);color:#fff}
-.sm{padding:7px 12px;font-size:12px;width:auto;border-radius:8px}
+.sm{padding:9px 15px;font-size:14px;width:auto;border-radius:9px}
 .err{display:none;color:#c62828;font-weight:600;text-align:center;margin-top:10px;font-size:14px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid #dce8dc;padding-bottom:9px;margin-bottom:20px;position:sticky;top:0;background:#f4f7f4;z-index:50}
 .tab{padding:10px 16px;border:none;background:none;font-size:14px;font-weight:700;color:#5c6f5c;border-radius:9px;cursor:pointer;font-family:inherit}
 .tab.on{background:#1b5e20;color:#fff}.tab.inv.on{background:#c9a227}
 .pane{display:none}.pane.on{display:block;animation:u .3s ease both}
-.fg{margin-bottom:15px}.fg label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:#333}
+.fg{margin-bottom:15px}.fg label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#333}
 .fg input,.fg select{width:100%;padding:11px;border:2px solid #e0e0e0;border-radius:9px;font-size:15px;font-family:inherit;background:#fff}
 .fg input:focus,.fg select:focus{outline:none;border-color:#c9a227}
 .fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
@@ -53,12 +53,15 @@ tbody tr:hover{background:#f2f8f2}
 .it{background:#f5f8f5;border-radius:9px;padding:11px 13px}
 .it .k{font-size:11px;color:#8a998a;text-transform:uppercase;font-weight:700}
 .it .v{font-size:16px;font-weight:700;color:#1b5e20;margin-top:3px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#14381a;color:#f4e08e;border:1px solid #c9a227;padding:11px 18px;border-radius:11px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:200;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#14381a;color:#f4e08e;border:1px solid #c9a227;padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:200;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.bad{background:#4a1414;color:#ffc9c9;border-color:#c62828}
-.row{display:flex;gap:9px;flex-wrap:wrap}.row .btn{width:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{width:auto}
 .note{background:#fff8e1;border-left:4px solid #c9a227;padding:11px 13px;border-radius:9px;font-size:13px;color:#6b5518;margin-bottom:12px}
 .rec{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #eef4ee;flex-wrap:wrap;font-size:13px}
+.codebox{background:#fff;border:2px dashed #c9a227;border-radius:11px;padding:14px;text-align:center;margin:12px 0}
+.codebox .c{font-size:24px;font-weight:800;color:#1b5e20;letter-spacing:.04em;word-break:break-all}
+.codebox .l{font-size:11px;color:#8a998a;text-transform:uppercase;font-weight:700;margin-bottom:5px}
 @media(max-width:640px){.nm{font-size:22px}.sc .v{font-size:20px}.tab{padding:9px 11px;font-size:13px}}
 </style></head><body>
 
@@ -70,8 +73,7 @@ tbody tr:hover{background:#f2f8f2}
 
 <div id="app" class="wrap hide">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
-<b style="color:#1b5e20;font-size:18px">YuNur · панель</b>
-<span class="pill p-g" id="whoChip">—</span>
+<b style="color:#1b5e20;font-size:18px">YuNur · панель</b><span class="pill p-g" id="whoChip">—</span>
 </div>
 <div class="tabs">
 <button class="tab on" onclick="tab('ov')">🏠 Обзор</button>
@@ -91,21 +93,26 @@ tbody tr:hover{background:#f2f8f2}
 <div id="nc" class="pane"><div class="box"><h3>Новый договор</h3>
 <div class="fg"><label>Режим</label><div class="row"><button class="btn bg sm" id="mBase" onclick="setMode('base')">База</button><button class="btn bo sm" id="mMini" onclick="setMode('mini')">Мини (до 25 000 ₽ · 3.33%/мес)</button></div></div>
 <div class="fr">
-<div class="fg"><label>Телефон</label><input type="tel" id="ncPhone" placeholder="+7..."></div>
-<div class="fg"><label>Имя</label><input id="ncName"></div>
-<div class="fg"><label>Товар</label><input id="ncItem"></div>
-<div class="fg"><label>Доход</label><select id="ncIncome"></select></div>
-<div class="fg"><label>Откуда пришёл</label><input id="ncSource" list="srcList" placeholder="WhatsApp, друг, улица..."><datalist id="srcList"></datalist></div>
+<div class="fg"><label>Телефон *</label><input type="tel" id="ncPhone" placeholder="+7..."></div>
+<div class="fg"><label>Имя *</label><input id="ncName"></div>
+<div class="fg"><label>Товар *</label><input id="ncItem"></div>
+<div class="fg"><label>Доход (необязательно)</label><select id="ncIncome"></select></div>
+<div class="fg"><label>Откуда пришёл</label><input id="ncSource" list="srcList" placeholder="WhatsApp, сарафан, улица..."><datalist id="srcList"></datalist></div>
+<div class="fg"><label>Стоимость ₽ *</label><input type="number" id="ncCost" oninput="autoMode();prev()"></div>
 </div>
 <div class="fr">
-<div class="fg"><label>Стоимость ₽</label><input type="number" id="ncCost" oninput="autoMode();prev()"></div>
-<div class="fg"><label>Взнос %</label><select id="ncDep" onchange="prev()"><option value="">Выбрать</option><option>25</option><option>40</option><option>50</option></select></div>
-<div class="fg"><label>Срок мес</label><select id="ncTerm" onchange="prev()"></select></div>
-<div class="fg"><label>Дата старта</label><input type="date" id="ncStart"></div>
+<div class="fg"><label>Взнос % *</label><div class="row" id="depBtns"></div></div>
+<div class="fg"><label>Срок, месяцев * *</label><div class="row" id="termBtns"></div></div>
+<div class="fg"><label>Дата старта *</label><input type="date" id="ncStart"></div>
 </div>
 <div id="ncPrev" class="note hide"></div>
-<button class="btn bg" onclick="createClient()">Создать договор</button>
-<div id="ncRes" class="box hide" style="margin-top:16px;background:#e8f5e9"><h3>✅ Создан</h3><p id="ncWa" style="margin-bottom:10px;font-size:14px"></p><button class="btn bgold sm" onclick="copyWa()">Копировать текст клиенту</button></div>
+<button class="btn bg" id="createBtn" onclick="createClient()">Создать договор</button>
+<div id="ncRes" class="box hide" style="margin-top:16px;background:#e8f5e9">
+<h3>✅ Договор создан и сохранён в приватный репо</h3>
+<div class="codebox"><div class="l">Код договора — отправь клиенту</div><div class="c" id="ncCode">—</div></div>
+<p id="ncWa" style="margin-bottom:10px;font-size:14px"></p>
+<div class="row"><button class="btn bgold sm" onclick="copyWa()">📋 Копировать текст клиенту</button><button class="btn bo sm" onclick="copyCode()">🔑 Копировать только код</button></div>
+</div>
 </div></div>
 
 <div id="col" class="pane">
@@ -195,7 +202,7 @@ tbody tr:hover{background:#f2f8f2}
 const API='https://shiny-mode-a002.faust-412.workers.dev';
 const INCOME=['Работа','Самозанятый','ИП','Пенсия','Детские пособия','Стипендия','Арендный доход','Иное'];
 const BASE={25:39,40:29,50:24},MINI=.0333;
-let T=sessionStorage.getItem('yn_t')||'',DB={clients:[],investors:[],audit:[]},mode='base',cur=null,curInv=null,filt='all';
+let T=sessionStorage.getItem('yn_t')||'',DB={clients:[],investors:[],audit:[]},mode='base',cur=null,curInv=null,filt='all',depSel=0,termSel=0;
 function WA(){return localStorage.getItem('yn_wa')||'79991234567';}
 function actor(){return localStorage.getItem('yn_who')||'admin';}
 function f(n){return (Math.round(n)||0).toLocaleString('ru-RU');}
@@ -204,10 +211,10 @@ function td(){return new Date().toISOString().slice(0,10);}
 function d0(x){const d=new Date(x);d.setHours(0,0,0,0);return d;}
 function dl(s){const d=d0(s);d.setDate(d.getDate()+3);return d;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function toast(m,bad){const t=document.getElementById('toast');t.textContent=m;t.className='toast on'+(bad?' bad':'');clearTimeout(window.__t);window.__t=setTimeout(()=>t.className='toast',3500);}
+function toast(m,bad){const t=document.getElementById('toast');t.textContent=m;t.className='toast on'+(bad?' bad':'');clearTimeout(window.__t);window.__t=setTimeout(()=>t.className='toast',3800);}
 async function api(p,b,m){
 const r=await fetch(API+p,{method:m||(b?'POST':'GET'),headers:Object.assign({'Content-Type':'application/json'},T?{Authorization:'Bearer '+T}:{}),body:b?JSON.stringify(b):undefined});
-let j;try{j=await r.json();}catch(e){throw new Error('Шлюз не отвечает. Проверь, что код задеплоен.');}
+let j;try{j=await r.json();}catch(e){throw new Error('Шлюз не отвечает. Проверь, что worker.js задеплоен.');}
 if(r.status===401){out();throw new Error('Сессия истекла, войди снова');}
 if(!j.ok)throw new Error(j.error||'Ошибка');
 return j;
@@ -232,10 +239,10 @@ const map={ov:0,nc:1,col:2,inv:3,aud:4,set:5};
 document.querySelectorAll('.tab')[map[id]].classList.add('on');
 document.getElementById(id).classList.add('on');
 if(id==='ov')renderOv();if(id==='col')renderCol();if(id==='inv')renderInv();if(id==='aud')renderAud();
-if(id==='nc'){fillIncome(document.getElementById('ncIncome'));setMode(mode);document.getElementById('ncStart').value=td();}
+if(id==='nc'){fillIncome(document.getElementById('ncIncome'));setMode(mode);renderDep();if(!document.getElementById('ncStart').value)document.getElementById('ncStart').value=td();}
 if(id==='set')document.getElementById('waNum').value=WA();
 }
-function fillIncome(s,v){s.innerHTML='<option value="">Выбрать</option>'+INCOME.map(o=>'<option'+(o===v?' selected':'')+'>'+o+'</option>').join('');}
+function fillIncome(s,v){s.innerHTML='<option value="">Не указан</option>'+INCOME.map(o=>'<option'+(o===v?' selected':'')+'>'+o+'</option>').join('');}
 function fillSrc(){
 const set={};DB.clients.forEach(c=>{const s=(c.source||'').trim();if(s)set[s]=(set[s]||0)+1;});
 document.getElementById('srcList').innerHTML=Object.keys(set).map(s=>'<option value="'+esc(s)+'">').join('');
@@ -293,35 +300,61 @@ att.sort((a,b)=>a.k-b.k||b.d-a.d);
 document.getElementById('ovAtt').innerHTML=att.length?att.slice(0,10).map(a=>'<div style="display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #eef4ee;flex-wrap:wrap"><b style="flex:1;min-width:120px">'+esc(a.c.name)+'</b><span class="pill '+(a.k===0?'p-b':a.k===1?'p-w':'p-n')+'">'+(a.k===0?'просрочка '+a.d+' дн.':a.k===1?'сегодня':fd(a.date))+'</span><b>'+f(a.s)+' ₽</b><button class="btn bo sm" onclick="openProf(\''+a.c.hash+'\')">Открыть</button></div>').join(''):'<p style="color:#8a998a">Все платежи в графике 🎉</p>';
 document.getElementById('ovSrc').innerHTML=Object.keys(src).sort((a,b)=>src[b].n-src[a].n).map(s=>'<tr><td><b>'+esc(s)+'</b></td><td>'+src[s].n+'</td><td>'+f(src[s].sum)+' ₽</td><td>'+f(src[s].paid)+' ₽</td></tr>').join('')||'<tr><td colspan="4">Пока пусто</td></tr>';
 }
+function renderDep(){
+document.getElementById('depBtns').innerHTML=[25,40,50].map(v=>'<button class="btn '+(depSel===v?'bg':'bo')+' sm" onclick="depSel='+v+';renderDep();prev()">'+v+'%</button>').join('');
+}
+function renderTerm(){
+const list=mode==='mini'?[1,2,3,4]:[3,6,10];
+if(termSel&&list.indexOf(termSel)<0)termSel=0;
+document.getElementById('termBtns').innerHTML=list.map(v=>'<button class="btn '+(termSel===v?'bg':'bo')+' sm" onclick="termSel='+v+';renderTerm();prev()">'+v+' мес</button>').join('');
+}
 function setMode(m){
 mode=m;
 document.getElementById('mBase').className='btn '+(m==='base'?'bg':'bo')+' sm';
 document.getElementById('mMini').className='btn '+(m==='mini'?'bg':'bo')+' sm';
-document.getElementById('ncTerm').innerHTML='<option value="">Выбрать</option>'+(m==='mini'?[1,2,3,4]:[3,6,10]).map(x=>'<option>'+x+'</option>').join('');
-prev();
+renderTerm();prev();
 }
-function autoMode(){const c=+document.getElementById('ncCost').value||0;if(c>0&&c<=25000&&mode!=='mini')setMode('mini');else if(c>25000&&mode!=='base')setMode('base');}
+function autoMode(){
+const c=+document.getElementById('ncCost').value||0;
+if(c>0&&c<=25000&&mode!=='mini')setMode('mini');
+else if(c>25000&&mode!=='base')setMode('base');
+}
 function prev(){
-const c=+document.getElementById('ncCost').value||0,d=+document.getElementById('ncDep').value||0,t=+document.getElementById('ncTerm').value||0;
-const b=document.getElementById('ncPrev');
-if(!c||!d||!t){b.classList.add('hide');return;}
-const fin=c*(1-d/100),pct=mode==='mini'?MINI*100*t:BASE[d]+t,mk=fin*pct/100,tot=Math.round(fin+mk);
+const c=+document.getElementById('ncCost').value||0,b=document.getElementById('ncPrev');
+if(!c||!depSel||!termSel){
 b.classList.remove('hide');
-b.innerHTML='Взнос <b>'+f(c*d/100)+' ₽</b> · в рассрочку <b>'+f(fin)+' ₽</b> · наценка <b>'+f(mk)+' ₽ ('+pct.toFixed(2)+'%)</b> · договор <b>'+f(tot)+' ₽</b> · платёж <b>'+f(tot/t)+' ₽/мес</b>';
+const need=[];if(!c)need.push('стоимость');if(!depSel)need.push('взнос');if(!termSel)need.push('срок');
+b.innerHTML='Для расчёта не хватает: <b>'+need.join(', ')+'</b>';return;
+}
+const fin=c*(1-depSel/100),pct=mode==='mini'?MINI*100*termSel:BASE[depSel]+termSel,mk=fin*pct/100,tot=Math.round(fin+mk);
+b.classList.remove('hide');
+b.innerHTML='Взнос <b>'+f(c*depSel/100)+' ₽</b> · в рассрочку <b>'+f(fin)+' ₽</b> · наценка <b>'+f(mk)+' ₽ ('+pct.toFixed(2)+'%)</b> · договор <b>'+f(tot)+' ₽</b> · платёж <b>'+f(tot/termSel)+' ₽/мес</b>';
 }
 async function createClient(){
+const phone=document.getElementById('ncPhone').value.trim(),name=document.getElementById('ncName').value.trim(),item=document.getElementById('ncItem').value.trim();
+const cost=+document.getElementById('ncCost').value||0,start=document.getElementById('ncStart').value;
+const miss=[];
+if(!phone)miss.push('телефон');if(!name)miss.push('имя');if(!item)miss.push('товар');
+if(!cost)miss.push('стоимость');if(!depSel)miss.push('взнос');if(!termSel)miss.push('срок');if(!start)miss.push('дата старта');
+if(miss.length){toast('Не заполнено: '+miss.join(', '),1);return;}
+if(mode==='mini'&&(cost>25000||termSel>4)){toast('Мини: до 25 000 ₽ и срок 1–4 мес',1);return;}
+const btn=document.getElementById('createBtn');btn.disabled=true;btn.textContent='Сохраняем…';
 try{
-const j=await api('/api/admin/create-client',{phone:document.getElementById('ncPhone').value,name:document.getElementById('ncName').value,item:document.getElementById('ncItem').value,
-income:document.getElementById('ncIncome').value,source:document.getElementById('ncSource').value,cost:+document.getElementById('ncCost').value,
-depositPercent:+document.getElementById('ncDep').value,term:+document.getElementById('ncTerm').value,startDate:document.getElementById('ncStart').value,mode,actor:actor()});
-window.__wa='Здравствуйте, '+j.client.name+'! Рассрочка YuNur оформлена. Код для входа в «Мои платежи»: '+j.code+'. Введите телефон и код на сайте. Реквизиты мы никогда не меняем в переписке.';
+const j=await api('/api/admin/create-client',{phone,name,item,income:document.getElementById('ncIncome').value,source:document.getElementById('ncSource').value,cost,depositPercent:depSel,term:termSel,startDate:start,mode,actor:actor()});
+window.__code=j.code;
+window.__wa='Здравствуйте, '+j.client.name+'! Рассрочка YuNur оформлена. Код для входа в «Мои платежи»: '+j.code+'. Введите телефон и код на сайте '+location.origin+'/YuNur/payments.html. Реквизиты мы никогда не меняем в переписке.';
+document.getElementById('ncCode').textContent=j.code;
 document.getElementById('ncWa').textContent=window.__wa;
 document.getElementById('ncRes').classList.remove('hide');
-await load();toast('Договор создан и сохранён ✓');
+await load();
+toast('Сохранено в приватный репо ✓ Договор '+f(j.client.total)+' ₽');
 ['ncPhone','ncName','ncItem','ncCost','ncSource'].forEach(i=>document.getElementById(i).value='');
+depSel=0;termSel=0;renderDep();renderTerm();prev();
 }catch(e){toast(e.message,1);}
+btn.disabled=false;btn.textContent='Создать договор';
 }
-function copyWa(){navigator.clipboard.writeText(window.__wa||'').then(()=>toast('Скопировано ✓'));}
+function copyWa(){navigator.clipboard.writeText(window.__wa||'').then(()=>toast('Текст клиенту скопирован ✓'));}
+function copyCode(){navigator.clipboard.writeText(window.__code||'').then(()=>toast('Код скопирован ✓'));}
 const FILTERS=[['all','Все'],['over','Просрочка'],['today','Сегодня'],['week','Неделя'],['new','Новые'],['bad','Рейтинг<70'],['done','Завершённые']];
 function renderCol(){
 document.getElementById('chips').innerHTML=FILTERS.map(x=>'<button class="chip'+(filt===x[0]?' on':'')+'" onclick="filt=\''+x[0]+'\';renderCol()">'+x[1]+'</button>').join('');
@@ -372,19 +405,19 @@ DB=j;cur=DB.clients.find(x=>x.hash===c.hash)||cur;fillSrc();renderProf();
 }
 async function addReceipt(){
 const a=+document.getElementById('rAmt').value||0,d=document.getElementById('rDate').value||td(),tx=document.getElementById('rTxn').value.trim();
-if(a<=0){toast('Сумма больше 0',1);return;}
-if(d>td()){toast('Дата не может быть в будущем',1);return;}
-if(tx&&DB.clients.some(c=>(c.receipts||[]).some(r=>r.txn===tx))&&!confirm('Перевод № '+tx+' уже есть. Добавить?'))return;
+if(a<=0){toast('Сумма должна быть больше 0',1);return;}
+if(d>td()){toast('Дата отправки не может быть в будущем',1);return;}
+if(tx&&DB.clients.some(c=>(c.receipts||[]).some(r=>r.txn===tx))&&!confirm('Перевод № '+tx+' уже зачтён. Добавить ещё раз?'))return;
 cur.receipts=cur.receipts||[];
 cur.receipts.push({id:'r_'+Date.now().toString(36),date:d,amount:a,txn:tx,by:actor(),seq:cur.receipts.length});
-try{await push(cur,'payment.add','чек '+fd(d)+(tx?' №'+tx:''),a);document.getElementById('rTxn').value='';const nd=nextDue(cur);document.getElementById('rAmt').value=nd?nd.need:'';toast('Принято '+f(a)+' ₽ ✓');}
+try{await push(cur,'payment.add','чек '+fd(d)+(tx?' №'+tx:''),a);document.getElementById('rTxn').value='';const nd=nextDue(cur);document.getElementById('rAmt').value=nd?nd.need:'';toast('Принято '+f(a)+' ₽ · сохранено ✓');}
 catch(e){cur.receipts.pop();toast(e.message,1);}
 }
 async function delReceipt(id){
 const r=(cur.receipts||[]).find(x=>x.id===id);
 if(!r||!confirm('Отменить чек '+f(r.amount)+' ₽ от '+fd(r.date)+'?'))return;
 const old=cur.receipts.slice();cur.receipts=cur.receipts.filter(x=>x.id!==id);
-try{await push(cur,'payment.void','отмена чека '+fd(r.date),r.amount);toast('Чек отменён');}
+try{await push(cur,'payment.void','отмена чека '+fd(r.date),r.amount);toast('Чек отменён ✓');}
 catch(e){cur.receipts=old;toast(e.message,1);}
 }
 async function refund(){
@@ -419,7 +452,7 @@ const nd=nextDue(cur);
 let m='Здравствуйте, '+cur.name+'! Напоминаем о платеже по рассрочке YuNur («'+cur.item+'»)';
 m+=nd?': '+f(nd.need)+' ₽, срок '+fd(nd.date)+(nd.late?' — есть просрочка, внесите пожалуйста.':'.'):' — всё оплачено, спасибо!';
 m+=' Реквизиты мы никогда не меняем в переписке.';
-navigator.clipboard.writeText(m).then(()=>toast('Текст скопирован ✓'));
+navigator.clipboard.writeText(m).then(()=>toast('Напоминание скопировано ✓'));
 }
 function statement(){
 const c=cur;let t='YuNur · выписка\n'+c.name+' — '+c.item+'\nДоговор: '+f(c.total)+' ₽\nОплачено: '+f(c.paidTotal)+' ₽\nОстаток: '+f(c.debt)+' ₽\nБонус: '+f(c.bonus)+' ₽\n\nГрафик:\n';
@@ -470,7 +503,7 @@ function dlTerms(){const m=document.getElementById('dlMode').value;document.getE
 function dlPrev(){
 const a=+document.getElementById('dlAmt').value||0,d=+document.getElementById('dlDep').value||0,t=+document.getElementById('dlTerm').value||0,m=document.getElementById('dlMode').value;
 const b=document.getElementById('dlPrevBox');
-if(!a||!d||!t){b.textContent='Заполните поля';return;}
+if(!a||!d||!t){b.textContent='Заполни сумму, взнос и срок';return;}
 const fin=a*(1-d/100),pct=m==='mini'?MINI*100*t:BASE[d]+t,mk=Math.round(fin*pct/100);
 b.innerHTML='Наценка <b>'+f(mk)+' ₽</b> · доход инвестора <b>'+f(Math.round(mk/t*.5))+' ₽/мес</b>';
 }
@@ -500,7 +533,8 @@ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='yu
 }
 function saveWa(){localStorage.setItem('yn_wa',document.getElementById('waNum').value.trim());toast('Номер сохранён ✓');}
 window.addEventListener('DOMContentLoaded',()=>{
-fillIncome(document.getElementById('ncIncome'));document.getElementById('ncStart').value=td();setMode('base');
+fillIncome(document.getElementById('ncIncome'));document.getElementById('ncStart').value=td();
+renderDep();setMode('base');prev();
 if(T){document.getElementById('login').classList.add('hide');document.getElementById('app').classList.remove('hide');document.getElementById('whoChip').textContent='👤 '+actor();load().then(()=>tab('ov')).catch(e=>{toast(e.message,1);out();});}
 });
 </script></body></html>
