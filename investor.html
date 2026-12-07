@@ -4,20 +4,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
-:root{--bg:#0a2018;--bg2:#123528;--s1:#173f2e;--s2:#1d4a37;--line:rgba(227,192,92,.3);--gold:#e3c05c;--gold2:#f4e3b2;--ink:#f2ede3;--muted:#a9bfb1;--mint:#7fe0a7;--amber:#ffd27a;--coral:#ff9b9b}
+:root{--bg:#0a2018;--bg2:#123528;--s1:#1c4a36;--s2:#153826;--line:rgba(227,192,92,.32);--gold:#e3c05c;--gold2:#f4e3b2;--ink:#f2ede3;--muted:#b9c9bd;--mint:#8ce0b0;--amber:#ffd27a;--coral:#ff9b9b}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scrollbar-color:var(--gold) var(--bg);scrollbar-width:thin}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold2),var(--gold));border-radius:8px;border:2px solid var(--bg)}
 body{font-family:'Manrope',sans-serif;background:radial-gradient(1100px 550px at 85% -10%,#1d4a37 0%,transparent 60%),linear-gradient(165deg,var(--bg2),var(--bg) 70%);color:var(--ink);min-height:100vh;font-variant-numeric:tabular-nums;position:relative;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e3c05c' stroke-opacity='0.06'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none;z-index:0}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E3C05C' stroke-opacity='0.06'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none;z-index:0}
 .wrap{max-width:680px;margin:0 auto;padding:22px 16px 60px;position:relative;z-index:1}
 @keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 @keyframes flow{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 9px);opacity:0}}
-.hero{background:linear-gradient(135deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:22px;padding:26px 24px;position:relative;overflow:hidden;margin-bottom:16px;animation:rise .5s ease both}
-.hero::after{content:'';position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(227,192,92,.3),transparent 70%)}
+.hero{background:linear-gradient(135deg,var(--s1),var(--s2));border:1px solid var(--line);border-radius:22px;padding:26px 24px;position:relative;overflow:hidden;margin-bottom:16px;animation:rise .5s ease both}
+.hero::after{content:'';position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(227,192,92,.28),transparent 70%)}
 .hero h1{font-family:'Playfair Display',serif;font-size:27px;color:var(--gold2);margin-bottom:6px}
 .hero p{color:var(--muted);font-size:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.b-mint{background:rgba(140,224,176,.15);color:var(--mint);border:1px solid rgba(140,224,176,.4)}
+.b-gold{background:rgba(227,192,92,.15);color:var(--gold);border:1px solid var(--line)}
+.b-dim{background:rgba(255,255,255,.08);color:var(--muted);border:1px solid rgba(255,255,255,.15)}
 .card{background:linear-gradient(160deg,var(--s1),var(--s2));border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:14px;animation:rise .5s ease both}
 label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
 .inp{position:relative;margin-bottom:16px}
@@ -34,11 +39,6 @@ label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-trans
 .rem{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-bottom:16px}
 .rem input{width:18px;height:18px;accent-color:var(--gold)}
 .err{display:none;background:rgba(255,155,155,.14);border:1px solid rgba(255,155,155,.4);color:var(--coral);padding:12px 14px;border-radius:11px;font-weight:600;font-size:14px;margin-bottom:14px}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
-.b-mint{background:rgba(127,224,167,.15);color:var(--mint);border:1px solid rgba(127,224,167,.4)}
-.b-gold{background:rgba(227,192,92,.15);color:var(--gold);border:1px solid var(--line)}
-.b-dim{background:rgba(255,255,255,.08);color:var(--muted);border:1px solid rgba(255,255,255,.15)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
 .st{background:linear-gradient(160deg,var(--s1),var(--s2));border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;position:relative;overflow:hidden;animation:rise .5s ease both}
 .st::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -46,8 +46,7 @@ label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-trans
 .st .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
 .st .v{font-size:24px;font-weight:800;margin-top:6px;color:var(--gold2)}
 .st.mint .v{color:var(--mint)}
-.st.wide{grid-column:1/-1}
-.st .v.sm{font-size:19px}
+.st.wide{grid-column:1/-1}.st .v.sm{font-size:19px}
 .sec{background:linear-gradient(160deg,var(--s1),var(--s2));border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden;animation:rise .5s ease both}
 .sec-h{padding:17px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none}
 .sec-h:hover{background:rgba(255,255,255,.05)}
@@ -70,8 +69,7 @@ label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-trans
 @media(max-width:560px){.flow{flex-wrap:wrap}.fl{display:none}.fn{flex:1 1 45%}}
 .pr{margin-bottom:13px}
 .pr-h{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:5px;flex-wrap:wrap}
-.pr-n{font-weight:700}
-.pr-m{color:var(--muted);font-size:12px}
+.pr-n{font-weight:700}.pr-m{color:var(--muted);font-size:12px}
 .track{height:9px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
 .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--mint));transition:width .8s ease}
 .fill.free{background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.15))}
@@ -102,9 +100,17 @@ td{padding:9px 8px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.07)}
 .ta{font-size:17px;font-weight:800}
 .ta.p{color:var(--mint)}.ta.m{color:var(--coral)}
 .td2{font-size:11px;color:var(--muted);margin-top:3px}
+.fchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fchip{background:rgba(227,192,92,.1);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--gold2);font-weight:700}
+.fchip span{display:block;color:var(--muted);font-size:10px;font-weight:600;text-transform:uppercase}
+.fcrow{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px;align-items:baseline}
+.fcrow:last-child{border-bottom:none}
+.fcd{color:var(--muted);font-size:12px;min-width:84px}
+.fcw{flex:1}.fcs{color:var(--mint);font-weight:800;white-space:nowrap}
 .empty{color:var(--muted);text-align:center;padding:14px;font-size:13px}
 .hide{display:none!important}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:16px;line-height:1.7}
+.foot b{color:var(--gold2)}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.st .v{font-size:21px}.hero h1{font-size:22px}}
 @media print{body{background:#fff;color:#111}.btn,.inp,.rem,.fb,.eye,.foot{display:none!important}.card,.st,.sec,.hero{background:#fff;border:1px solid #bbb;color:#111}.hero h1,.hero p,.st .v,.st .k,.sec-t,.sec-s{color:#111}.sec-b{grid-template-rows:1fr!important}th{color:#333}td{color:#111;border-color:#ddd}.ti{background:#f4f4f4;border-color:#ccc}.ta.p{color:#1b7a43}.ta.m{color:#c62828}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -120,7 +126,7 @@ td{padding:9px 8px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.07)}
 <div class="inp"><input type="password" id="tail" placeholder="123" maxlength="3" inputmode="numeric"><span class="eye" onmousedown="ey2(1)" onmouseup="ey2(0)" onmouseleave="ey2(0)">👁️</span></div>
 <label class="rem"><input type="checkbox" id="rem"> Запомнить на этом устройстве</label>
 <button class="btn gold" id="goBtn" onclick="go()">Войти</button>
-<div class="foot">Данные приходят с защищённого шлюза. Чужие вклады вам не видны.</div>
+<div class="foot">Данные приходят в зашифрованном виде и расшифровываются только вашим кодом. Чужие вклады вам не видны.</div>
 </div>
 </div>
 
@@ -166,6 +172,11 @@ td{padding:9px 8px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.07)}
 <div class="sec-b"><div class="sec-i"><div class="pad"><div class="tw"><table><thead><tr><th></th><th>Клиент</th><th>Товар</th><th>Сумма</th><th>Возвращено</th><th>Статус</th></tr></thead><tbody id="dealsBody"></tbody></table></div></div></div></div>
 </div>
 
+<div class="sec" id="sFc">
+<div class="sec-h" onclick="tog('sFc')"><div><div class="sec-t">🔮 Прогноз начислений</div><div class="sec-s">только по открытым сделкам</div></div><span class="arw">▼</span></div>
+<div class="sec-b"><div class="sec-i"><div class="pad"><div class="fchips" id="fcChips"></div><div id="fcBody"></div></div></div></div>
+</div>
+
 <div class="sec" id="sHist">
 <div class="sec-h" onclick="tog('sHist')"><div><div class="sec-t">📜 История операций</div><div class="sec-s">взносы, пополнения, сделки и доход</div></div><span class="arw">▼</span></div>
 <div class="sec-b"><div class="sec-i"><div class="pad">
@@ -184,38 +195,49 @@ td{padding:9px 8px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.07)}
 <button class="btn ghost" onclick="window.print()">🖨 Печать</button>
 <button class="btn ghost" onclick="out()">Выйти</button>
 </div>
-<div class="foot">YuNur · исламская рассрочка без риба<br>Реквизиты мы никогда не меняем в переписке.</div>
+<div class="foot">YuNur · исламская рассрочка без риба<br><b>Реквизиты мы никогда не меняем в переписке.</b> Написали «сменился номер для оплаты» — это мошенники, позвоните нам.</div>
 </div>
 </div>
 
 <script>
-const API='https://shiny-mode-a002.faust-412.workers.dev';
-let V=null,CODE='';
+const PUB='data/public_inv.json';
+const ITER=200000;
+let ITEMS=null,V=null,CODE='',tries=0,lockUntil=0;
 function ey(o){document.getElementById('code').type=o?'text':'password';}
 function ey2(o){document.getElementById('tail').type=o?'text':'password';}
 function f(n){return (Math.round(n)||0).toLocaleString('ru-RU')+' ₽';}
 function fd(s){return s?new Date(s).toLocaleDateString('ru-RU'):'—';}
+function d0(x){const d=new Date(x);d.setHours(0,0,0,0);return d;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function tog(id){document.getElementById(id).classList.toggle('closed');}
 function er(t){const e=document.getElementById('err');e.textContent=t;e.style.display='block';}
-
+function b64d(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+function hex(u){return Array.from(u).map(b=>b.toString(16).padStart(2,'0')).join('');}
+async function sha(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return hex(new Uint8Array(h));}
+async function kdf(pass,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);}
+async function dec(pass,b64){const u=b64d(b64);const salt=u.slice(0,16),iv=u.slice(16,28),ct=u.slice(28);const key=await kdf(pass,salt);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct));}
 async function go(){
 document.getElementById('err').style.display='none';
-const c=document.getElementById('code').value.trim(),t=document.getElementById('tail').value.trim();
+if(Date.now()<lockUntil){er('Слишком много попыток. Подождите минуту.');return;}
+const c=document.getElementById('code').value.trim().toUpperCase().replace(/\s/g,'');
+const t=document.getElementById('tail').value.replace(/\D/g,'').slice(-3);
 if(!c||!t){er('Введите код инвестора и 3 цифры телефона.');return;}
 const b=document.getElementById('goBtn');b.disabled=true;b.textContent='Проверяем…';
 try{
-const r=await fetch(API+'/api/investor/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,tail:t})});
-const j=await r.json();
-if(!j.ok){er(r.status===429?'Слишком много попыток. Подождите 5 минут.':'Инвестор не найден. Проверьте код и цифры телефона.');b.disabled=false;b.textContent='Войти';return;}
-V=j.investor;CODE=c.toUpperCase();
+if(!ITEMS){const r=await fetch(PUB+'?t='+Date.now());if(!r.ok)throw new Error('no file');const j=await r.json();ITEMS=Array.isArray(j)?j:(j.items||[]);}
+const pass=c+t;
+const h=await sha(pass);
+const rec=ITEMS.find(x=>x&&x.h===h);
+if(!rec){tries++;if(tries>=5){lockUntil=Date.now()+60000;tries=0;}er('Инвестор не найден. Проверьте код и цифры телефона.');b.disabled=false;b.textContent='Войти';return;}
+const vs=await dec(pass,rec.w);
+V=JSON.parse(new TextDecoder().decode(await dec(hex(vs),rec.b)));
+CODE=c;tries=0;
 if(document.getElementById('rem').checked){localStorage.setItem('yn_ic',c);localStorage.setItem('yn_it',t);}
 else{localStorage.removeItem('yn_ic');localStorage.removeItem('yn_it');}
 render();
-}catch(e){er('Нет связи со шлюзом. Попробуйте позже.');}
+}catch(e){er('Не удалось открыть кабинет. Напишите менеджеру, если повторится.');}
 b.disabled=false;b.textContent='Войти';
 }
-
 function render(){
 document.getElementById('login').classList.add('hide');
 document.getElementById('dash').classList.remove('hide');
@@ -234,12 +256,11 @@ document.getElementById('cAcc').textContent=f(m.onAcc);
 document.getElementById('cNet').textContent=f(m.net);
 document.getElementById('cRet').textContent=f(m.ret);
 document.getElementById('cInc').textContent=f(m.inc);
-const open=deals.filter(d=>d.status!=='returned'&&d.amount>0);
+const open=deals.filter(d=>d.status!=='returned'&&d.amount>0&&d.active);
 const sa=open.reduce((s,d)=>s+d.amount,0),sy=open.reduce((s,d)=>s+(d.monthlyIncome||0)*12,0);
 document.getElementById('cYield').textContent=(sa?(sy/sa*100).toFixed(1).replace('.',','):'0')+' % годовых';
-renderPort(m,deals);renderDeals(deals);renderHist();
+renderPort(m,deals);renderDeals(deals);renderFc(deals);renderHist();
 }
-
 function renderPort(m,deals){
 const items=[];
 deals.forEach(d=>{const net=Math.max(0,(d.amount||0)-(d.returned||0));if(net>0)items.push({n:(d.client||'клиент не привязан')+' — '+(d.product||'товар'),v:net,y:d.amount?(d.monthlyIncome||0)*12/d.amount*100:0,free:false});});
@@ -250,7 +271,6 @@ const tot=items.reduce((s,i)=>s+i.v,0);
 box.innerHTML=items.map(i=>{const sh=tot?Math.round(i.v/tot*100):0;
 return '<div class="pr"><div class="pr-h"><span class="pr-n">'+esc(i.n)+'</span><span class="pr-m">'+f(i.v)+' · '+sh+'%'+(i.free?'':' · ~'+i.y.toFixed(1).replace('.',',')+'% год.')+'</span></div><div class="track"><div class="fill'+(i.free?' free':'')+'" style="width:'+sh+'%"></div></div></div>';}).join('');
 }
-
 function renderDeals(deals){
 const tb=document.getElementById('dealsBody');tb.innerHTML='';
 if(!deals.length){tb.innerHTML='<tr><td colspan="6" class="empty">Пока нет сделок на ваши средства</td></tr>';return;}
@@ -265,12 +285,27 @@ const pct=d.amount?Math.min(100,Math.round((d.returned||0)/d.amount*100)):0;
 const left=Math.max(0,(d.amount||0)-(d.returned||0));
 const dt=document.createElement('tr');dt.className='dt';dt.id='dt'+i;dt.style.display='none';
 dt.innerHTML='<td colspan="6"><div class="plab">Возвращено '+f(d.returned)+' из '+f(d.amount)+' · '+pct+'%</div><div class="pbar"><div style="width:'+pct+'%"></div></div>'+
-'<div class="dgrid">'+[['Остаток в обороте',f(left)],['Доход в месяц',f(d.monthlyIncome)],['Срок сделки',(d.term||'—')+' мес.'],['Дата сделки',fd(d.date)],['Статус',d.active?'идёт начисление':'закрыта']].map(x=>'<div class="di"><div class="k">'+x[0]+'</div><div class="v">'+esc(x[1])+'</div></div>').join('')+'</div>'+
-(d.status==='nolink'?'<div class="plab" style="margin-top:10px;color:var(--coral)">Сделка не привязана к клиенту — возвраты по ней не учитываются. Попроси менеджера привязать.</div>':'')+'</td>';
+'<div class="dgrid">'+[['Остаток в обороте',f(left)],['Доход в месяц',f(d.monthlyIncome)],['Срок сделки',(d.term||'—')+' мес.'],['Дата сделки',fd(d.date)],['Начисления',d.active?'идут':'остановлены']].map(x=>'<div class="di"><div class="k">'+x[0]+'</div><div class="v">'+esc(x[1])+'</div></div>').join('')+'</div>'+
+(d.status==='nolink'?'<div class="plab" style="margin-top:10px;color:var(--coral)">Сделка не привязана к клиенту — напишите менеджеру, чтобы привязал.</div>':'')+'</td>';
 tb.appendChild(dt);
 });
 }
-
+function renderFc(deals){
+const today=d0(new Date()),ev=[];
+deals.forEach(d=>{
+if(d.status==='returned'||!d.active||!(d.monthlyIncome>0))return;
+const ds=d0(d.date),tm=parseInt(d.term)||0;
+for(let m=1;m<=tm;m++){const ad=new Date(ds);ad.setMonth(ds.getMonth()+m);if(ad<today)continue;ev.push({date:ad,amount:d.monthlyIncome,who:(d.client||'клиент')+' — '+(d.product||'')});}
+});
+ev.sort((a,b)=>a.date-b.date);
+const chips=document.getElementById('fcChips'),body=document.getElementById('fcBody');
+if(!ev.length){chips.innerHTML='';body.innerHTML='<div class="empty">Открытых сделок нет — прогноз пуст</div>';return;}
+const months=[];
+for(let i=0;i<3;i++){const md=new Date(today.getFullYear(),today.getMonth()+i,1);const me=new Date(today.getFullYear(),today.getMonth()+i+1,0,23,59,59);
+months.push({label:md.toLocaleDateString('ru-RU',{month:'long'}),sum:ev.filter(e=>e.date>=md&&e.date<=me).reduce((s,e)=>s+e.amount,0)});}
+chips.innerHTML=months.map(m=>'<div class="fchip"><span>'+m.label+'</span>'+f(m.sum)+'</div>').join('');
+body.innerHTML=ev.slice(0,8).map(e=>'<div class="fcrow"><span class="fcd">'+fd(e.date.toISOString().split('T')[0])+'</span><span class="fcw">'+esc(e.who)+'</span><span class="fcs">+'+f(e.amount)+'</span></div>').join('')+(ev.length>8?'<div class="empty">и ещё '+(ev.length-8)+' начислений позже</div>':'');
+}
 function renderHist(){
 const box=document.getElementById('hist');box.innerHTML='';
 const t=document.getElementById('ftype').value,q=(document.getElementById('fq').value||'').toLowerCase();
@@ -287,7 +322,6 @@ el.innerHTML='<div class="tt">'+label+'</div>'+(x.name?'<div class="ts">'+esc(x.
 box.appendChild(el);
 });
 }
-
 function csv(){
 const m=V.metrics||{};
 let s='\uFEFFYuNur — выписка инвестора\r\nИмя;'+V.name+'\r\nКод;'+CODE+'\r\nДата выписки;'+new Date().toLocaleDateString('ru-RU')+'\r\n\r\nОПЕРАЦИИ\r\nДата;Тип;Название;Сумма\r\n';
@@ -299,7 +333,7 @@ s+='\r\nСДЕЛКИ\r\nДата;Клиент;Товар;Сумма;Возвра
 s+='\r\nИТОГИ\r\nВнесено;'+Math.round(m.dep||0)+'\r\nНа счёте;'+Math.round(m.onAcc||0)+'\r\nВ обороте;'+Math.round(m.net||0)+'\r\nВозвращено;'+Math.round(m.ret||0)+'\r\nНачислено дохода;'+Math.round(m.inc||0)+'\r\n';
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8;'}));a.download='YuNur-investor-'+CODE+'.csv';a.click();URL.revokeObjectURL(a.href);
 }
-function out(){localStorage.removeItem('yn_ic');localStorage.removeItem('yn_it');V=null;
+function out(){localStorage.removeItem('yn_ic');localStorage.removeItem('yn_it');V=null;ITEMS=null;
 document.getElementById('dash').classList.add('hide');document.getElementById('login').classList.remove('hide');
 document.getElementById('code').value='';document.getElementById('tail').value='';}
 window.addEventListener('DOMContentLoaded',()=>{
