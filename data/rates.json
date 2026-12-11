@@ -1,35 +1,35 @@
 {
-  "updatedAt": "2026-12-11T14:01:52.950Z",
-  "sourceDate": "2026-12-11T11:30:00+03:00",
+  "updatedAt": "2026-12-11T22:35:16.222Z",
+  "sourceDate": "2026-12-12T11:30:00+03:00",
   "currencies": [
     {
       "code": "USD",
       "name": "Доллар США",
-      "value": 82.7717,
-      "previous": 82.7961
+      "value": 82.7937,
+      "previous": 82.7717
     },
     {
       "code": "EUR",
       "name": "Евро",
-      "value": 90.0556,
-      "previous": 89.8007
+      "value": 89.8726,
+      "previous": 90.0556
     },
     {
       "code": "CNY",
       "name": "Китайский юань",
-      "value": 12.3324,
-      "previous": 12.3507
+      "value": 12.3578,
+      "previous": 12.3324
     },
     {
       "code": "JPY",
       "name": "Японская иена",
-      "value": 0.513759,
-      "previous": 0.514517
+      "value": 0.5126539999999999,
+      "previous": 0.513759
     },
     {
       "code": "GOLD",
       "name": "Золото (за грамм)",
-      "value": 9900.650499403024,
+      "value": 9932.589323779117,
       "previous": null
     }
   ]
