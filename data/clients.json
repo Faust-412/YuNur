@@ -716,21 +716,21 @@
         "sum": 3700,
         "paid": true,
         "paidSum": 3700,
-        "bonusGiven": false,
-        "paidAt": "2027-04-17",
-        "bonusAmount": 0
+        "bonusGiven": true,
+        "paidAt": "2027-03-17",
+        "bonusAmount": 29.6
       },
       {
         "date": "2027-04-17",
         "sum": 3700,
-        "paid": false,
-        "paidSum": 2747,
+        "paid": true,
+        "paidSum": 3700,
         "paidAt": "2027-04-17",
-        "bonusGiven": false,
-        "bonusAmount": 0
+        "bonusGiven": true,
+        "bonusAmount": 29.6
       }
     ],
-    "bonus": 29.6,
+    "bonus": 88.8,
     "mode": "mini",
     "refCode": "RF-6C9C",
     "refBy": "",
@@ -788,12 +788,21 @@
         "by": "миграция",
         "note": "перенос из старой базы",
         "seq": 5
+      },
+      {
+        "id": "r_myd2i1t9ecdex",
+        "date": "2027-01-01",
+        "amount": 953,
+        "txn": "",
+        "by": "Алексей",
+        "ts": "2027-01-01T14:07:51.213Z",
+        "seq": 6
       }
     ],
     "refunds": [],
     "__migrated": true,
-    "paidTotal": 21247,
+    "paidTotal": 22200,
     "wallet": 0,
-    "debt": 953
+    "debt": 0
   }
 ]
