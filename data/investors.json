@@ -37,6 +37,30 @@
         "type": "take_for_product",
         "name": "Айфон 15 про 256 гб",
         "amount": 55900
+      },
+      {
+        "date": "2026-12-17",
+        "type": "income",
+        "name": "доход по сделке \"car\", месяц 1",
+        "amount": 12883,
+        "key": "accrual_deal_1795010243949_month_1",
+        "by": "авто"
+      },
+      {
+        "date": "2026-12-18",
+        "type": "income",
+        "name": "доход по сделке \"айфон 15 про 256 гб\", месяц 1",
+        "amount": 889,
+        "key": "accrual_deal_1795096863527_month_1",
+        "by": "авто"
+      },
+      {
+        "date": "2026-12-18",
+        "type": "income",
+        "name": "доход по сделке \"Айфон 15 про 256 гб\", месяц 1",
+        "amount": 654,
+        "key": "accrual_deal_1795103410014_month_1",
+        "by": "авто"
       }
     ],
     "deals": [
@@ -118,6 +142,22 @@
         "type": "take_for_product",
         "name": "iphone 17 pro 512 gb",
         "amount": 120000
+      },
+      {
+        "date": "2026-12-08",
+        "type": "income",
+        "name": "доход по сделке \"айфон 15 про 256гб\", месяц 3",
+        "amount": 936,
+        "key": "accrual_deal_1788957063015_month_3",
+        "by": "авто"
+      },
+      {
+        "date": "2026-12-16",
+        "type": "income",
+        "name": "доход по сделке \"iphone 17 pro 512 gb\", месяц 1",
+        "amount": 2100,
+        "key": "accrual_deal_1794940884425_month_1",
+        "by": "авто"
       }
     ],
     "deals": [
